@@ -135,10 +135,10 @@ NDefines.NDiplomacy.VOLUNTEERS_RECALL_DAYS_PER_UNIT = 1				-- FROM 2 TO 1
 NDefines.NDiplomacy.SEND_VOLUNTEERS_AGAIN_COOLDOWN = 7			-- How long after recalling volunteers can you send volunteers to the same country (Days) FROM 180 TO 7
 NDefines.NDiplomacy.RECALL_VOLUNTEERS_AFTER_ARRIVAL_COOLDOWN = 7 -- How long after arriving can the volunteers be recalled (Days) FROM 180 TO 7
 
-NDefines_CareerProfile.NCareerProfile.MOD_STATISTICS_GROUP = "HMM"
-NDefines_CareerProfile.NCareerProfile.MOD_STATISTICS_GROUP_NAME = "HMM"
+NDefines_CareerProfile.NCareerProfile.MOD_STATISTICS_GROUP = "ZHM"
+NDefines_CareerProfile.NCareerProfile.MOD_STATISTICS_GROUP_NAME = "ZHM"
 
---NDefines.NCountry.POPULATION_YEARLY_GROWTH_BASE = 0                     -- Removed for game stability/reducing chance of desync
+--NDefines.NCountry.POPULATION_YEARLY_GROWTH_BASE = 0                   -- Removed for game stability/reducing chance of desync <--- this is a lie, don't be fooled. the code always runs regardless if 0 or default
 NDefines.NCountry.SPECIAL_FORCES_CAP_MIN = 9999						    -- Unlimited special forces
 NDefines.NCountry.SPECIAL_FORCES_CAP_BASE = 0.00                        -- Unlimited special forces
 NDefines.NCountry.SCORCHED_EARTH_STATE_COST = 5000	                    -- No scourched earth
@@ -183,6 +183,12 @@ NDefines.NProduction.EQUIPMENT_MODULE_REMOVE_XP_COST = 0
 
 -- NDefines.NNavy.NAVAL_MINES_IN_REGION_MAX = 1							-- Max number of mines that can be layed by the ships. The value should be hidden from the user, as we present % so it's an abstract value that should be used for balancing.
 -- NDefines.NNavy.NAVAL_MINES_PLANTING_SPEED_MULT = 0						-- Value used to overall balance of the speed of planting naval mines
+
+
+-- No Naval Blockades
+NDefines.NDiplomacy.NAVAL_BLOCKADE_BASE_COST = 999
+NDefines.NDiplomacy.NAVAL_BLOCKADE_DAILY_COST = 1
+
 
 -- Anti-Autism
 NDefines.NOperatives.BOOST_IDEOLOGY_NATIONAL_COVERAGE_FACTOR = 0
