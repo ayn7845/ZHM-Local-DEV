@@ -457,6 +457,24 @@ on_actions = {
 					}
 				}
 			}
+
+			if = { 
+				limit = {
+					NOT = { 
+						has_game_rule = { 
+							rule = spanish_production
+							option = off
+						}
+					}
+				}
+				JAP = { 
+					add_equipment_to_stockpile = {
+               		type = convoy_1
+                	amount = 500
+					producer = JAP
+          	  		}
+				}
+			}
 			
 		##########  ##      ##  ##      ##        ##########    ######      ######    ##      ##    ######    ##      ##  ##      ##  
 		##########  ##      ##  ##      ##        ##########    ######      ######    ##      ##    ######    ##      ##  ##      ##  
