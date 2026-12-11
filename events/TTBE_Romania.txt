@@ -411,8 +411,8 @@ country_event = {
 				remove_ideas = ROM_king_carol_ii_ba
 				custom_effect_tooltip = generic_skip_one_line_tt
 			}			
-			add_stability = -0.05	
-			add_war_support = -0.05					
+			add_stability = -0.025
+			add_war_support = -0.025					
 			#BRANZA should trigger a news event!								
 		}
 	}
@@ -461,8 +461,12 @@ country_event = {
 		hidden_effect = {
 			country_event = {
 				id = BA_romania_fall_of_carol.5
-				days = 10
+				days = 15
 			}
+			country_event = {
+				id = BA_romania_fall_of_carol.6
+				days = 3
+			}			
 		}
 	}
 }
@@ -489,6 +493,35 @@ country_event = {
 			popularity = 0.05
 		}		
 
+	}
+}
+
+country_event = {
+	id = BA_romania_fall_of_carol.6
+	title = BA_romania_fall_of_carol.6.t
+	desc = BA_romania_fall_of_carol.6.d
+	picture = GFX_report_event_throne_of_romania
+	
+	is_triggered_only = yes
+
+	option = { #Crown Michael I
+		name = BA_romania_fall_of_carol.6.a
+		ai_chance = { base = 40 }
+		
+		add_stability = 0.05
+		add_ideas = ROM_king_michael_chained_spirit
+		set_country_flag = ROM_michael_chained_monarch_flag
+	}
+
+	option = { #Crown Prince Nicholas
+		name = BA_romania_fall_of_carol.6.b
+		ai_chance = { base = 60 }
+		
+		add_stability = -0.10
+		add_war_support = -0.05
+		add_political_power = 125
+		add_ideas = ROM_king_nicholas_spirit
+		set_country_flag = ROM_nicholas_crowned_flag
 	}
 }
 	
@@ -2067,12 +2100,6 @@ country_event = {
 		add_stability = 0.02
 		add_political_power = -25
 		random_owned_controlled_state = {
-			limit = {
-				OR = {
-					is_core_of = TRA
-					is_core_of = MOL
-				}
-			}
 			add_extra_state_shared_building_slots = 2
 			add_building_construction = {
 				type = industrial_complex
