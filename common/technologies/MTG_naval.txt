@@ -239,7 +239,13 @@ technologies = {
 				factor = 4
 				tag = ENG
 			}
-			
+
+			modifier = {
+				factor = 0
+				original_tag = SOV
+				NOT = { has_completed_focus = SOV_expand_the_red_fleet }
+			}
+
 			modifier = {
 				factor = 2
 				date > 1938.1.1
@@ -975,6 +981,12 @@ technologies = {
 					tag = JAP
 					tag = USA
 				}
+			}
+
+			modifier = {
+				factor = 0
+				original_tag = SOV
+				NOT = { has_completed_focus = SOV_expand_the_red_fleet }
 			}
 		}
 

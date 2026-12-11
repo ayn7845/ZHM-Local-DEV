@@ -113,13 +113,20 @@ GER_fighter = {
 	}
 
 	# Fw 190 A-5 - definitive radial fighter, adds a drop tank (1942-43)
-	# kept as a fallback past engines_4 in case the 30mm hub cannon for the D-12 isn't researched yet; the D-12's higher match_value supersedes it once buildable
 	fw_190_a5 = {
 		priority = {
 			factor = 10
 			modifier = {
 				has_tech = advanced_small_airframe
 				factor = 0 #let's not waste XP here
+			}
+			modifier = {
+				NOT = { has_tech = engines_3 }
+				factor = 0
+			}
+			modifier = {
+				has_tech = engines_4
+				factor = 0 #superseded by the D-12
 			}
 		}
 
@@ -157,6 +164,10 @@ GER_fighter = {
 			modifier = {
 				has_tech = advanced_small_airframe
 				factor = 0 #let's not waste XP here
+			}
+			modifier = {
+				NOT = { has_tech = engines_4 }
+				factor = 0
 			}
 		}
 

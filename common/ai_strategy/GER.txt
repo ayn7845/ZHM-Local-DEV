@@ -42,7 +42,7 @@ GER_unit_production = {
 	ai_strategy = {
 		type = role_ratio
 		id = motorized
-		value = 1 #because doctrine this = 1
+		value = 0
 	}
 
 	ai_strategy = {
@@ -601,6 +601,26 @@ GER_how_about_some_more_transport_planes = {
 	}
 }
 
+GER_trucks_for_panzers = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date > 1941.1.1
+		has_equipment = { motorized_equipment < 2000 }
+	}
+	# Higher than the enable so the factories don't flip back and forth
+	abort = {
+		has_equipment = { motorized_equipment > 6000 }
+	}
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = motorized_equipment
+		value = 10
+	}
+}
+
 GER_research_maus_to_enable_ratte = {
 	allowed = {
 		has_dlc = "No Step Back"
@@ -619,6 +639,49 @@ GER_research_maus_to_enable_ratte = {
 		type = research_weight_factor
 		id = super_heavy_tank_chassis
 		value = 100
+	}
+}
+
+GER_get_heavy_tank_production_going = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date > 1942.6.1
+		OR = {
+			has_tech = improved_heavy_tank_chassis
+			has_tech = improved_heavy_tank
+		}
+		has_equipment = { heavy_tank_chassis < 40 }
+	}
+	abort = {
+		has_equipment = { heavy_tank_chassis > 100 }
+	}
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = heavy_tank_chassis
+		value = 3
+	}
+}
+
+GER_get_mechanized_production_going = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date > 1941.1.1
+		has_tech = mechanised_infantry
+		has_equipment = { mechanized_equipment < 100 }
+	}
+	abort = {
+		has_equipment = { mechanized_equipment > 200 }
+	}
+
+	ai_strategy = {
+		type = equipment_production_min_factories_archetype
+		id = mechanized_equipment
+		value = 3
 	}
 }
 
@@ -2521,6 +2584,42 @@ GER_wants_civ = {
 	}
 }
 
+GER_build_infrastructure_1937 = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date > 1936.8.1
+		date < 1939.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = building_level_target
+		id = infrastructure
+		target = 42 # Moselland
+		value = 5
+	}
+	ai_strategy = {
+		type = building_level_target
+		id = infrastructure
+		target = 51 # Rhineland
+		value = 5
+	}
+	ai_strategy = {
+		type = building_level_target
+		id = infrastructure
+		target = 65 # Sachsen
+		value = 5
+	}
+	ai_strategy = {
+		type = building_level_target
+		id = infrastructure
+		target = 66 # Niederschlesien
+		value = 5
+	}
+}
+
 GER_wants_synth = {
 	allowed = {
 		original_tag = GER
@@ -2536,6 +2635,23 @@ GER_wants_synth = {
 		type = building_target
 		id = synthetic_refinery
 		value = 8
+	}
+}
+
+GER_wartime_mils_over_dockyards = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		is_historical_focus_on = yes
+		has_war = yes
+		date < 1943.1.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_target
+		id = arms_factory
+		value = 180
 	}
 }
 
@@ -2564,11 +2680,6 @@ GER_share_borders_with_ITA_against_SOV = {
 	}
 	ai_strategy = {
 		type = dont_defend_ally_borders
-		id = ROM
-		value = 100
-	}
-	ai_strategy = {
-		type = dont_defend_ally_borders
 		id = HUN
 		value = 100
 	}
@@ -2580,6 +2691,53 @@ GER_share_borders_with_ITA_against_SOV = {
 	ai_strategy = {
 		type = dont_defend_ally_borders
 		id = ITA
+		value = 100
+	}
+}
+
+GER_share_romanian_border_with_ITA_against_SOV = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		NOT = { date > 1942.1.1 }
+		is_in_faction_with = ITA
+		going_war_with_SOV = yes
+
+		GER_should_split_SOV_front_with_ITA = yes
+	}
+	abort = {
+		OR = {
+			date > 1942.1.1
+			NOT = { is_in_faction_with = ITA }
+			NOT = { going_war_with_SOV = yes }
+			NOT = { GER_should_continue_split_SOV_front_with_ITA = yes }
+		}
+	}
+
+	ai_strategy = {
+		type = dont_defend_ally_borders
+		id = ROM
+		value = 100
+	}
+}
+
+# Romania falling and flipping to the Soviets collapses the southern front
+GER_defend_romania_against_SOV = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date > 1942.1.1
+		is_in_faction_with = ROM
+		has_war_with = SOV
+		ROM = { has_war_with = SOV }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = force_defend_ally_borders
+		id = ROM
 		value = 100
 	}
 }
@@ -3903,11 +4061,6 @@ GER_careful_in_russian_winter = {
 		execution_type = careful
 		execute_order = yes
 	}
-
-	ai_strategy = {
-		type = force_concentration_factor
-		value = -40
-	}
 }
 
 GER_normandy_buffer = {
@@ -3996,6 +4149,42 @@ GER_build_more_cas_to_invade_russia = {
 		type = equipment_production_factor
 		id = cas
 		value = 60
+	}
+}
+
+GER_expand_eastern_airfields = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		date > 1940.9.1
+		date < 1943.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = building_level_target
+		id = air_base
+		target = 763 # Konigsberg
+		value = 8
+	}
+	ai_strategy = {
+		type = building_level_target
+		id = air_base
+		target = 10 # Warsaw
+		value = 8
+	}
+	ai_strategy = {
+		type = building_level_target
+		id = air_base
+		target = 92 # Lublin
+		value = 6
+	}
+	ai_strategy = {
+		type = building_level_target
+		id = air_base
+		target = 79 # Moldova
+		value = 6
 	}
 }
 

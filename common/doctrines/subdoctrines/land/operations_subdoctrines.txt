@@ -293,7 +293,10 @@ grand_assault = {
                 original_tag = ITA
             }
         }
-
+        modifier = {
+            factor = 75
+            original_tag = ROM
+        }
     }
 
     # EFFECTS

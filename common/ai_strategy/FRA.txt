@@ -163,6 +163,24 @@ FRA_highered_armored_production = {
 		value = 20 #Removed from original production so increased from a bit to a f*** ton (in this case 10 to 20)
 	}
 }
+
+# Let's build mills to eventually give to germany
+FRA_historical_rearmament_mils_only = {
+	allowed = { original_tag = FRA }
+	enable = {
+		tag = FRA
+		is_historical_focus_on = yes
+		date > 1938.9.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = building_target
+		id = arms_factory
+		value = 75
+	}
+}
+
 FRA_area_priority = {
 	allowed = { original_tag = FRA }
 	enable = {

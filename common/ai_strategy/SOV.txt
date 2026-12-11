@@ -244,6 +244,87 @@ SOV_even_later_unit_roles = {
 	}
 }
 
+SOV_rebuild_air_force = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		date > 1941.6.22
+		date < 1943.1.1
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = air_factory_balance
+		value = 40
+	}
+
+	# Pay for the extra air factories with tanks rather than infantry and artillery
+	ai_strategy = {
+		type = equipment_production_factor
+		id = armor
+		value = -30
+	}
+
+	# Fighters only. Each value brings the sum with SOV_unit_production, bba_air_prod_1, SOV_bomber_production
+	# and default_spyplanes_production to exactly -100 (factor 0) or min factories to 0. Below -100 the design
+	# demand in the production AI goes negative.
+	ai_strategy = {
+		type = equipment_production_factor
+		id = cas
+		value = -80
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = tactical_bomber
+		value = -85
+	}
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = tactical_bomber
+		value = -1
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = strategic_bomber
+		value = -1
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = heavy_fighter
+		value = -101
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = interceptor
+		value = -100
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = maritime_patrol_plane
+		value = -100
+	}
+
+	ai_strategy = {
+		type = equipment_production_factor
+		id = scout_plane
+		value = -1
+	}
+
+	ai_strategy = {
+		type = equipment_production_min_factories
+		id = scout_plane
+		value = -1
+	}
+}
+
 SOV_bomber_production = {
 	allowed = {
 		original_tag = SOV
@@ -2078,7 +2159,6 @@ SOV_unit_buffer_for_asian_threat = {
 	}
 }
 
-# Released once Japan is busy with the USA, so these divisions can go west (the Siberian divisions)
 SOV_unit_buffer_for_asian_threat_extra = {
 	allowed = {
 		original_tag = SOV
@@ -2087,9 +2167,16 @@ SOV_unit_buffer_for_asian_threat_extra = {
 		surrender_progress < 0.35
 		NOT = {
 			AND = {
-				has_war_with = GER
-				JAP = { has_war_with = USA }
 				NOT = { has_war_with = JAP }
+				OR = {
+					has_war_with = GER
+					GER = {
+						focus_progress = {
+							focus = GER_war_with_the_ussr
+							progress > 0.5
+						}
+					}
+				}
 			}
 		}
 	}
@@ -2212,6 +2299,23 @@ SOV_boost_div_upgrades = { #lets make sure sov upgrades divs when at war
 	}
 }
 
+SOV_upgrade_to_lagg_3 = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		date > 1941.6.1
+		date < 1942.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = production_upgrade_desire_offset
+		id = small_plane_airframe_2
+		value = 100 # 100 means we don't require a stockpile surplus
+	}
+}
+
 #Only perform careful attacks, we want to defend while germany has buffs.
 SOV_defend_blitzkrieg  = {
 	allowed = {
@@ -2320,19 +2424,201 @@ SOV_defend_blitzkrieg_2  = {#Only perform careful attacks, we want to defend for
 
 }
 
+# Put a light screen on the border while Germany prepares Barbarossa, so the armies facing Germany already exist
+# when the war starts instead of being formed and reshuffled on the first days
+SOV_prepare_for_barbarossa = {
+	allowed = {
+		original_tag = SOV
+	}
+
+	enable = {
+		NOT = { has_war_with = GER }
+		GER = {
+			focus_progress = {
+				focus = GER_war_with_the_ussr
+				progress > 0.01
+			}
+		}
+	}
+
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_unit_request
+		tag = GER
+		value = 10
+	}
+}
+
 SOV_wants_civ = {
 	allowed = {
 		original_tag = SOV
 	}
 	enable = {
 		is_historical_focus_on = yes
-		date < 1938.3.1
+		date < 1938.1.1
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = {
 		type = building_target
 		id = industrial_complex
 		value = 95
+	}
+}
+
+# Infra targets are queued before all other construction, so the phases are spaced out to leave time for civs
+SOV_infrastructure_targets_phase_1 = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		date < 1936.7.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_level_target
+		id = infrastructure
+		target = 219    # Moscow
+		value = 5
+	}
+	ai_strategy = {
+		type = building_level_target
+		id = infrastructure
+		target = 217    # Stalingrad
+		value = 5
+	}
+	ai_strategy = {
+		type = building_level_target
+		id = infrastructure
+		target = 195    # Leningrad
+		value = 5
+	}
+	ai_strategy = {
+		type = building_level_target
+		id = infrastructure
+		target = 218    # Rostov
+		value = 5
+	}
+}
+
+SOV_infrastructure_targets_phase_2 = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		date > 1937.1.1
+		date < 1937.7.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_level_target
+		id = infrastructure
+		target = 252    # Gorky
+		value = 4
+	}
+	ai_strategy = {
+		type = building_level_target
+		id = infrastructure
+		target = 220    # Kursk
+		value = 4
+	}
+	ai_strategy = {
+		type = building_level_target
+		id = infrastructure
+		target = 227    # Stalino
+		value = 4
+	}
+	ai_strategy = {
+		type = building_level_target
+		id = infrastructure
+		target = 137    # Crimea
+		value = 4
+	}
+}
+
+SOV_infrastructure_targets_phase_3 = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		date > 1938.6.1
+		date < 1939.1.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_level_target
+		id = infrastructure
+		target = 652    # Orenburg
+		value = 4
+	}
+	ai_strategy = {
+		type = building_level_target
+		id = infrastructure
+		target = 651    # Ufa
+		value = 4
+	}
+}
+
+SOV_infrastructure_targets_phase_4 = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		date > 1940.1.1
+		date < 1940.7.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_level_target
+		id = infrastructure
+		target = 248    # Yaroslavl
+		value = 4
+	}
+}
+
+SOV_infrastructure_targets_phase_5 = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		date > 1942.6.1
+		date < 1943.3.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_level_target
+		id = infrastructure
+		target = 581    # Northern Urals
+		value = 4
+	}
+	ai_strategy = {
+		type = building_level_target
+		id = infrastructure
+		target = 586    # Alma-Ata
+		value = 4
+	}
+}
+
+SOV_infrastructure_targets_phase_6 = {
+	allowed = {
+		original_tag = SOV
+	}
+	enable = {
+		date > 1943.6.1
+		date < 1944.3.1
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = building_level_target
+		id = infrastructure
+		target = 566    # Irkutsk
+		value = 4
+	}
+	ai_strategy = {
+		type = building_level_target
+		id = infrastructure
+		target = 567    # Bratsk
+		value = 4
 	}
 }
 
@@ -2343,17 +2629,17 @@ SOV_wants_dockyards = {
 	}
 	enable = {
 		is_historical_focus_on = yes
-		date > 1938.1.1
+		date > 1938.8.1
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = {
 		type = dockyard_to_military_factory_ratio
-		value = 10
+		value = 7
 	}
 	ai_strategy = {
 		type = building_target
 		id = dockyard
-		value = 17
+		value = 12
 	}
 	 ai_strategy = {
           type = build_building

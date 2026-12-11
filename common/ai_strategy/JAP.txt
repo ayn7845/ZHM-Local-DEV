@@ -281,7 +281,7 @@ JAP_glorious_nippon_steel_has_triumphed = {
 	ai_strategy = {
 		type = equipment_production_factor
 		id = tactical_bomber
-		value = -80
+		value = -30
 	}
 
 	ai_strategy = {
@@ -1940,11 +1940,13 @@ JAP_dont_mess_with_volunteers = { # Reverse strategy
 	}
 
 	abort = {
-		date > 1941.6.1 #lets go global later yo
-		JAP = {
-			OR = {
-				NOT = {	has_government = fascism }
-				NOT = {	has_government = neutrality }
+		OR = {
+			date > 1941.6.1 #lets go global later yo
+			JAP = {
+				NOT = {
+					has_government = fascism
+					has_government = neutrality
+				}
 			}
 		}
 	}
@@ -3142,19 +3144,14 @@ JAP_how_about_some_more_cv_planes = {
 		original_tag = JAP
 	}
 	enable = {
-		date > 1939.1.1
+		date > 1939.6.1
 	}
 	abort_when_not_enabled = yes
 
 	ai_strategy = {
 		type = equipment_production_min_factories
 		id = cv_fighter
-		value = 3
-	}
-	ai_strategy = {
-		type = equipment_production_min_factories
-		id = cv_cas
-		value = 1
+		value = 2
 	}
 	ai_strategy = {
 		type = equipment_production_min_factories
@@ -3163,7 +3160,7 @@ JAP_how_about_some_more_cv_planes = {
 	}
 }
 
-#### IMPERIAL INFLUENCE MISSIONS AI STRATS #### 
+#### IMPERIAL INFLUENCE MISSIONS AI STRATS ####
 
 JAP_satisfy_army_factories_construction = {
 	allowed = {

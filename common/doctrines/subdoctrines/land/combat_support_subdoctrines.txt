@@ -25,7 +25,11 @@ fire_concentration = {
         modifier = {
             factor = 75
             original_tag = FRA
-        }   
+        }
+		modifier = {
+            add = 50
+            original_tag = ROM
+        }
     }
 
      # EFFECTS
@@ -98,7 +102,13 @@ anti_tank_frontline = {
         always = yes
     }
 
-    ai_will_do = { base = 0 }
+    ai_will_do = {
+        base = 0
+        modifier = {
+            add = 50
+            original_tag = ROM
+        }
+    }
 
      # EFFECTS
      

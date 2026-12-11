@@ -1,4 +1,282 @@
 
+SOV_fighter = {
+	category = air
+
+	available_for = { SOV }
+
+	roles = {
+		air_fighter
+	}
+
+	priority = {
+		factor = 1000
+	}
+
+	great_war_fighter_default = { #I-15 / I-153
+		priority = {
+			factor = 1
+			modifier = {
+				has_tech = basic_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = small_plane_airframe_0
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = empty
+				engine_type_slot = engine_1_1x
+				special_type_slot_1 = empty
+				special_type_slot_2 = empty
+			}
+		}
+
+		allowed_modules = {
+			engine_1_1x
+			light_mg_4x
+		}
+	}
+
+	# I-16 Type 24 - 4x ShKAS, armoured seat (1939)
+	basic_fighter_default = {
+		priority = {
+			factor = 2
+			modifier = {
+				has_tech = improved_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 2000
+			type = small_plane_airframe_1
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = empty
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = empty
+			}
+		}
+
+		allowed_modules = {
+			light_mg_4x
+			light_mg_2x
+			engine_2_1x
+			armor_plate_small
+		}
+	}
+	
+	# I-16 Type 28
+	basic_fighter_improved = {
+		priority = {
+			factor = 2.5
+			modifier = {
+				date < 1939.6.1
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 2500
+			type = small_plane_airframe_1
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = light_mg_2x
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = empty
+			}
+		}
+
+		allowed_modules = {
+			aircraft_cannon_1_2x
+			light_mg_4x
+			light_mg_2x
+			engine_2_1x
+			armor_plate_small
+		}
+	}
+
+	# LaGG-3 - 1x ShVAK 20mm + 1x UBS 12.7mm, M-105 engine, armoured seat (1941)
+	lagg_3 = {
+		priority = {
+			factor = 3
+			modifier = {
+				has_tech = advanced_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+			modifier = {
+				has_tech = engines_3
+				factor = 0
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = small_plane_airframe_2
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_1x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = non_strategic_materials_small
+			}
+		}
+
+		allowed_modules = {
+			aircraft_cannon_1_1x
+			heavy_mg_2x
+			light_mg_2x
+			engine_2_1x
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+
+	# La-5FN / Yak-9 - radial ASh-82 engine, 2x ShVAK, heavy MG stands in for the Yak-9's UBS (1942-43)
+	la_5 = {
+		priority = {
+			factor = 4
+			modifier = {
+				has_tech = advanced_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+			modifier = {
+				NOT = { has_tech = engines_3 }
+				factor = 0
+			}
+			modifier = {
+				has_tech = engines_4
+				factor = 0 #superseded by the La-7
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3500
+			type = small_plane_airframe_2
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = non_strategic_materials_small
+			}
+		}
+
+		allowed_modules = {
+			aircraft_cannon_1_2x
+			aircraft_cannon_1_1x
+			heavy_mg_2x
+			engine_3_1x
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+
+	# La-7 - 3x B-20 20mm (1944)
+	la_7 = {
+		priority = {
+			factor = 5
+			modifier = {
+				has_tech = advanced_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+			modifier = {
+				NOT = { has_tech = engines_4 }
+				factor = 0
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3800
+			type = small_plane_airframe_2
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_1x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+				special_type_slot_3 = non_strategic_materials_small
+			}
+		}
+
+		allowed_modules = {
+			aircraft_cannon_1_2x
+			aircraft_cannon_1_1x
+			heavy_mg_2x
+			engine_4_1x
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+			non_strategic_materials_small
+		}
+	}
+
+	advanced_fighter_default = { #La-9 - 4x NS-23 23mm
+		priority = {
+			factor =6
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 4000
+			type = small_plane_airframe_3
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = self_sealing_fuel_tanks_small
+			}
+		}
+
+		allowed_modules = {
+			aircraft_cannon_2_2x
+			aircraft_cannon_2_1x
+			aircraft_cannon_1_2x
+			engine_4_1x
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+		}
+	}
+
+	jet_fighter_default = { #MiG-9
+		priority = {
+			factor = 7
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 4000
+			type = small_plane_airframe_4
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				engine_type_slot = jet_engine_2x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = empty
+			}
+		}
+
+		allowed_modules = {
+			aircraft_cannon_2_2x
+			jet_engine_2x
+			armor_plate_small
+		}
+	}
+}
+
 SOV_strategic_bomber = {
 	category = air
 

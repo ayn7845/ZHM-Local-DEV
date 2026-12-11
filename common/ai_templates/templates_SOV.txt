@@ -530,7 +530,7 @@ infantry_SOV = {
 		target_template = {
 
 			support = {
-				engineer = 1
+				artillery = 1
 				# recon = 1
 				# field_hospital = 1
 				# anti_tank = 1
@@ -538,7 +538,7 @@ infantry_SOV = {
 			
 			regimental_support = {
 				fire_support = 1
-				field_guns = 2
+				field_guns = 1
 			}
 
 			regiments = {
@@ -569,8 +569,8 @@ infantry_SOV = {
 			}
 			
 			regimental_support = {
-				fire_support = 1
-				field_guns = 2
+				#fire_support = 1
+				field_guns = 1
 			}
 
 			regiments = {
@@ -587,7 +587,40 @@ infantry_SOV = {
 			
 			modifier = {
 				factor = 0
-				date < 1940.3.1
+				date < 1940.1.1
+			}
+		}
+
+
+		target_template = {
+
+			support = {
+				engineer = 1
+				artillery = 1
+				recon = 1
+				# field_hospital = 1
+			}
+
+			regimental_support = {
+				#fire_support = 1
+				field_guns = 1
+			}
+
+			regiments = {
+				infantry = 11
+				artillery_brigade = 1
+			}
+		}
+	}
+
+	infantry_mid_late_SOV = {
+
+		upgrade_prio = {
+			base = 3
+			
+			modifier = {
+				factor = 0
+				date < 1941.1.1
 			}
 		}
 
@@ -603,7 +636,7 @@ infantry_SOV = {
 
 			regimental_support = {
 				fire_support = 1
-				field_guns = 2
+				field_guns = 1
 			}
 
 			regiments = {
@@ -616,11 +649,11 @@ infantry_SOV = {
 	infantry_late_SOV = {
 
 		upgrade_prio = {
-			base = 3
+			base = 4
 
 			modifier = {
 				factor = 0
-				date < 1942.1.1
+				date < 1942.8.1
 			}
 		}
 
@@ -648,11 +681,11 @@ infantry_SOV = {
 	infantry_late_late_SOV = {
 
 		upgrade_prio = {
-			base = 4
+			base = 5
 
 			modifier = {
 				factor = 0
-				date < 1943.6.1
+				date < 1943.8.1
 			}
 		}
 

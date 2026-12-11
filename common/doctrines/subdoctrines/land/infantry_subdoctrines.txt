@@ -111,6 +111,10 @@ defensive_postures = {
                 original_tag = FIN
             }
         }
+        modifier = {
+            factor = 95
+            original_tag = ROM
+        }
     }
 
     #OTHER BASE REWARDS
@@ -458,8 +462,8 @@ mounted_infantry = {
 		
 		beasts_of_war = {
             category_cavalry = {
-                maximum_speed = 0.4 
-                max_strength = 0.05 
+                maximum_speed = 0.4
+                max_strength_factor = 0.05
             }
             recon = {
                 maximum_speed = 0.4
@@ -817,7 +821,7 @@ peoples_war = {
             mastery = 50
             category_light_infantry = {
                 soft_attack = 0.1
-                max_strength = 0.15
+                max_strength_factor = 0.15
             }
         }
     }

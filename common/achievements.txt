@@ -8327,6 +8327,7 @@ what_would_maniu_think = {
 	}
 
 	happened = {
+		has_completed_focus = ROM_pass_a_new_constitution
 		OR = {
 			has_completed_focus = ROM_maintain_regional_stability
 			has_completed_focus = ROM_dominance_over_the_balkans

@@ -42,6 +42,7 @@ armor_ENG = {
 			support = {
 				engineer = 1
 				mot_recon = 1
+				logistics_company = 1
 			}
 
 			regiments = {
@@ -296,11 +297,7 @@ infantry_ENG = {
 	infantry_default_ENG = {
 	
 		upgrade_prio = {
-			factor = 2
-
-			modifier = {
-				factor = 1
-			}
+			factor = 1
 		}
 		
 		target_template = {
@@ -308,8 +305,10 @@ infantry_ENG = {
 			support = {
 				engineer = 1
 				recon = 1
+				artillery = 1
+				logistics_company = 1
 			}
-			
+
 			regimental_support = {
 				anti_tank_battery = 1
 				fire_support = 1
@@ -333,7 +332,8 @@ infantry_ENG = {
 			factor = 2
 
 			modifier = {
-				factor = 1
+				factor = 0
+				date < 1940.1.1
 			}
 		}
 		
@@ -342,6 +342,8 @@ infantry_ENG = {
 			support = {
 				engineer = 1
 				recon = 1
+				artillery = 1
+				logistics_company = 1
 				field_hospital = 1
 			}
 
@@ -352,7 +354,7 @@ infantry_ENG = {
 			}
 			
 			regiments = {
-				infantry = 12
+				infantry = 10
 				artillery_brigade = 2
 			}
 		}

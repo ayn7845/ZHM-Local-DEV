@@ -3,7 +3,7 @@
 generic_fighter = {
 	category = air
 
-	blocked_for = {GER ENG USA ITA}
+	blocked_for = {GER ENG USA ITA SOV}
 
 	available_for = {}
 

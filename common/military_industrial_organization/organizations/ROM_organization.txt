@@ -189,6 +189,7 @@ ROM_iar_organization = {
 		token = generic_mio_trait_heavily_armed_aircraft
 		name = generic_mio_trait_heavily_armed_aircraft
 		icon = GFX_generic_mio_department_icon_plane_fighter_combat
+		special_trait_background = yes
 
 		position = { x=2 y=0 }
 		relative_position_id = generic_mio_trait_advanced_aerodynamics
@@ -228,6 +229,7 @@ ROM_icar_organization = {
 		token = generic_mio_trait_license_production_focus
 		name = generic_mio_trait_license_production_focus
 		icon = GFX_generic_mio_trait_icon_build_cost_ic
+		special_trait_background = yes
 
 		position = { x=2 y=0 }
 

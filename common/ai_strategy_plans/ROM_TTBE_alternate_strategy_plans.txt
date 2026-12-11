@@ -81,6 +81,73 @@ ROM_communist_ttbe = {
 	}
 
 }
+ROM_communist_ttbe_alt = {
+	name = "Romanian independent communist plan"
+	desc = ""
+
+	allowed = {
+		original_tag = ROM
+		has_dlc = "To The Bitter End"
+	}
+	enable = {
+		OR = {
+			has_country_flag = ROM_AI_RANDOM_COMMUNIST_ALT
+			has_game_rule = {
+				rule = ROM_ai_behavior
+				option = COMMUNIST_ALT
+			}
+		}
+	}
+	abort = {
+		is_subject = yes
+	}
+
+	ai_national_focuses = {
+		ROM_kickstart_the_ten_year_modernization_plan
+		ROM_the_new_kingdom
+		ROM_alleviate_the_rural_communities
+		ROM_protest_royal_meddling
+		ROM_agitate_the_masses
+		ROM_consolidate_bickering_leadership
+		ROM_appease_the_church
+		ROM_finalize_tax_reforms
+		ROM_build_agrarian_support
+		ROM_demand_legalization
+		ROM_form_a_coalition_with_the_agrarian_parties
+		ROM_purge_the_prison_faction
+		ROM_reorganize_the_communist_party
+	}
+
+	research = {
+		industry = 50.0
+		infantry_tech = 15.0
+		artillery = 8.0
+		support_tech = 6.5
+		air_equipment = 5.0
+	}
+	
+	traits = {
+		captain_of_industry = 5
+		war_industrialist = 5
+
+		ROM_patriarch_of_romania_2 = 0
+	}
+
+	# Keep small, as it is used as a factor for some things (such as research needs)
+	# Recommended around 1.0. Useful for relation between plans
+	weight = {
+		factor = 1.0
+		modifier = {
+			factor = 1.0
+		}
+	}
+
+	focus_factors = {
+		ROM_agrarian_reform_ba = 5
+		ROM_cooperate_with_the_ussr = 0
+	}
+
+}
 ROM_democratic_ttbe = {
 	name = "Romanian Democratic plan"
 	desc = ""
@@ -111,6 +178,7 @@ ROM_democratic_ttbe = {
 		ROM_align_the_military
 		ROM_appease_the_church
 		ROM_depose_the_king
+		ROM_pass_a_new_constitution
 	}
 
 	research = {
@@ -119,6 +187,62 @@ ROM_democratic_ttbe = {
 		artillery = 8.0
 		support_tech = 6.5
 		air_equipment = 5.0
+	}
+
+	focus_factors = {
+		ROM_reaffirm_the_little_entente = 0
+		ROM_back_czechoslovakia = 0
+		ROM_allied_oil_exploration = 3
+		ROM_embargo_germany = 3
+	}
+}
+ROM_democratic_ttbe_alt = {
+	name = "Romanian Democratic Independent plan"
+	desc = ""
+
+	allowed = {
+		original_tag = ROM
+		has_dlc = "To The Bitter End"
+	}
+
+	enable = {
+		OR = {
+			has_country_flag = ROM_AI_RANDOM_DEMOCRATIC_ALT
+			has_game_rule = {
+				rule = ROM_ai_behavior
+				option = DEMOCRATIC_ALT
+			}
+		}
+	}
+
+	ai_national_focuses = {
+		ROM_kickstart_the_ten_year_modernization_plan
+		ROM_the_new_kingdom
+		ROM_alleviate_the_rural_communities
+		ROM_protest_royal_meddling
+		ROM_form_an_unofficial_coalition
+		ROM_unify_the_agrarian_parties		#Note: Swapped around with other plan, making Maniu the main leader
+		ROM_reform_the_liberal_party
+		ROM_align_the_military
+		ROM_appease_the_church
+		ROM_depose_the_king
+		ROM_pass_a_new_constitution
+		ROM_increase_cooperation_with_france
+		ROM_back_czechoslovakia
+	}
+
+	research = {
+		industry = 50.0
+		infantry_tech = 15.0
+		artillery = 8.0
+		support_tech = 6.5
+		air_equipment = 5.0
+	}
+
+	focus_factors = {
+		ROM_align_with_the_allies = 0
+		ROM_industrial_cooperation_with_czechoslovakia = 3
+		ROM_reaffirm_the_little_entente = 3
 	}
 }
 ROM_fascist_ttbe = {
