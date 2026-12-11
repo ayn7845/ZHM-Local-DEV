@@ -7323,14 +7323,13 @@ ROM_the_war_in_the_east_category = {
 
 		visible = {
 			has_completed_focus = ROM_create_a_provissional_cossak_state
-			DON = {
-				exists = no
-			}
+			always = no
 		}
 
 		fire_only_once = yes
 
 		available = {
+			always = no
 			is_subject = no
 			custom_trigger_tooltip = {
 				tooltip = GER_reichskommissariat_highlighted_required_states
@@ -7368,133 +7367,8 @@ ROM_the_war_in_the_east_category = {
 
 		cost = 25
 
-		complete_effect = {
-			238 = {
-				transfer_state_to = DON
-			}
-			hidden_effect = {
-				if = {
-					limit = {
-						218 = {
-							is_owned_and_controlled_by = ROOT
-						}
-					}
-					218 = {
-						set_state_flag = ROM_provissional_cossak_state_flag_owned
-					}
-				}
-				else = {
-					218 = {
-						set_state_flag = ROM_provissional_cossak_state_flag
-					}
-				}
-				if = {
-					limit = {
-						245 = {
-							is_owned_and_controlled_by = ROOT
-						}
-					}
-					245 = {
-						set_state_flag = ROM_provissional_cossak_state_flag_owned
-					}
-				}
-				else = {
-					245 = {
-						set_state_flag = ROM_provissional_cossak_state_flag
-					}
-				}
-				if = {
-					limit = {
-						234 = {
-							is_owned_and_controlled_by = ROOT
-						}
-					}
-					234 = {
-						set_state_flag = ROM_provissional_cossak_state_flag_owned
-					}
-				}
-				else = {
-					234 = {
-						set_state_flag = ROM_provissional_cossak_state_flag
-					}
-				}
-				if = {
-					limit = {
-						233 = {
-							is_owned_and_controlled_by = ROOT
-						}
-					}
-					233 = {
-						set_state_flag = ROM_provissional_cossak_state_flag_owned
-					}
-				}
-				else = {
-					233 = {
-						set_state_flag = ROM_provissional_cossak_state_flag
-					}
-				}
-				if = {
-					limit = {
-						235 = {
-							is_owned_and_controlled_by = ROOT
-						}
-					}
-					235 = {
-						set_state_flag = ROM_provissional_cossak_state_flag_owned
-					}
-				}
-				else = {
-					235 = {
-						set_state_flag = ROM_provissional_cossak_state_flag
-					}
-				}
-				every_state = {
-					limit = {
-						has_state_flag = ROM_provissional_cossak_state_flag_owned
-					}
-					add_claim_by = DON
-					add_core_of = DON
-					transfer_state_to = DON
-				}
-				every_state = {
-					limit = {
-						has_state_flag = ROM_provissional_cossak_state_flag
-						NOT = {
-							OR = {
-								is_owned_and_controlled_by = ROOT
-								any_country = {
-									is_subject_of = ROOT
-									owns_state = PREV
-								}
-							}
-						}
-					}
-					add_contested_owner = DON
-					set_state_controller_to = DON
-					add_claim_by = DON
-					add_core_of = DON
-				}
-				DON = {
-					add_manpower = 35000
-					add_equipment_to_stockpile = { 
-						type = infantry_equipment
-						amount = 5000
-						producer = ROM
-					}	
-					add_equipment_to_stockpile = { 
-						type = support_equipment
-						amount = 500
-						producer = ROM
-					}	
-					inherit_technology = ROM
-					add_offsite_building = { type = arms_factory level = 3 }
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			set_autonomy = {
-				target = DON
-				autonomy_state = autonomy_integrated_puppet
-			}
+		complete_effect = { 
+			
 		}
 		
 	}
@@ -7505,10 +7379,9 @@ ROM_the_war_in_the_east_category = {
 		priority = 98
 
 		visible = {
+			always = no
 			has_completed_focus = ROM_unite_the_caucasus
-			GEO = {
-				exists = no
-			}
+			
 		}
 
 		fire_only_once = yes
@@ -7543,113 +7416,8 @@ ROM_the_war_in_the_east_category = {
 
 		cost = 25
 
-		complete_effect = {
-			231 = {
-				transfer_state_to = GEO
-			}
-			hidden_effect = {
-				229 = {
-					set_state_flag = ROM_transcaucasia_state_flag
-				}
-				230 = {
-					set_state_flag = ROM_transcaucasia_state_flag
-				}
-				826 = {
-					set_state_flag = ROM_transcaucasia_state_flag
-				}
-				if = {
-					limit = {
-						229 = {
-							is_controlled_by = ROOT
-							OWNER = {
-								has_war_with = ROOT
-							}
-						}
-						230 = {
-							is_controlled_by = ROOT
-							OWNER = {
-								has_war_with = ROOT
-							}
-						}
-						826 = {
-							is_controlled_by = ROOT
-							OWNER = {
-								has_war_with = ROOT
-							}
-						}
-					}
-					229 = {
-						add_contested_owner = GEO
-						set_state_controller_to = GEO
-					}
-					230 = {
-						add_contested_owner = GEO
-						set_state_controller_to = GEO
-					}
-					826 = {
-						add_contested_owner = GEO
-						set_state_controller_to = GEO
-					}
-				}
-				else = {
-					every_state = {
-						limit = {
-							has_state_flag = ROM_transcaucasia_state_flag
-							is_owned_and_controlled_by = ROOT
-						}
-						transfer_state_to = GEO
-						add_claim_by = GEO
-					}
-				}
-				GEO = {
-					add_manpower = 35000
-					add_equipment_to_stockpile = { 
-						type = infantry_equipment
-						amount = 5000
-						producer = ROM
-					}	
-					add_equipment_to_stockpile = { 
-						type = support_equipment
-						amount = 500
-						producer = ROM
-					}	
-					inherit_technology = ROM
-					add_offsite_building = { type = arms_factory level = 3 }
-				}
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			set_autonomy = {
-				target = GEO
-				autonomy_state = autonomy_integrated_puppet
-			}
-			custom_effect_tooltip = generic_skip_one_line_tt
-			if = {
-				limit = {
-					has_dlc = "No Step Back"
-				}
-				GEO = {
-					activate_decision = form_transcaucasian_republic
-					give_resource_rights = { receiver = ROM state = 229 }	
-				}
-			}
-			else = {
-				229 = {
-					add_core_of = GEO
-				}
-				230 = {
-					add_core_of = GEO
-				}
-				231 = {
-					add_core_of = GEO
-				}
-				826 = {
-					add_core_of = GEO
-				}					
-				custom_effect_tooltip = generic_skip_one_line_tt
-				GEO = {
-					give_resource_rights = { receiver = ROM state = 229 }			
-				}
-			}
+		complete_effect = { 
+			
 		}
 		
 	}
