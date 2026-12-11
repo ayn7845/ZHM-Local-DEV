@@ -732,7 +732,7 @@ easy_LL = {
 				}
 				add_equipment_to_stockpile = {
 					type = small_plane_airframe_2
-					amount = 1000
+					amount = 750
 					producer = ENG
 					variant_name = "F2 JET NO ASIA"
 				}	
@@ -795,7 +795,7 @@ easy_LL = {
 				}
 				add_equipment_to_stockpile = {
 					type = small_plane_airframe_2
-					amount = 1000
+					amount = 750
 					producer = ENG
 					variant_name = "F2 JET NO ASIA"
 				}	

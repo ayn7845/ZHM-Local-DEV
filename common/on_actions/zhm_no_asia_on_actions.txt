@@ -120,7 +120,7 @@ on_actions = {
                     country_event = { id = zhm.10 }
                     add_offsite_building = { 
                         type = industrial_complex
-					    level = 6
+					    level = 4
                     } 
                     if = { 
                         limit = { NOT = { OR = { has_idea = uk_ac_idea_1 has_idea = uk_ac_idea_2 } } }
@@ -131,20 +131,11 @@ on_actions = {
                         add_ideas = zhm_command_power
                     }
                     add_tech_bonus = {
-				        bonus = 1
-				        uses = 5
-				        category = artillery
-			        }
-                    add_tech_bonus = {
-				        bonus = 1
-				        uses = 5
-				        category = armor
-			        }
-                    add_tech_bonus = {
-				        bonus = 1
-				        uses = 1
-				        category = infantry_weapons
-			        }
+					    name = "AT3 Rush"
+					    bonus = 0.75
+					    technology = antitank5
+				    }
+                    add_research_slot = 1
                     if = { 
                         limit = { 
                             has_dlc = "La Resistance"
