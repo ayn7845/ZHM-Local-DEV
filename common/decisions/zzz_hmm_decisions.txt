@@ -532,6 +532,40 @@ Technologies = {
         }
     }
 
+    auto_helicopter = {
+        # icon = generic_operation
+
+        name = "Helicopter 1"
+
+        allowed = {
+            has_dlc = "Gotterdammerung"
+        }
+        fire_only_once = yes
+        cost = 0
+        ai_will_do = {
+            factor = 0
+        }
+        visible = {
+            NOT = { 
+                allies = yes
+            }
+        }
+        available = {
+            
+        }
+        complete_effect = {
+            SWE = {
+                create_production_license = {
+                    target = ROOT
+                    equipment = {
+                        type = helicopter_equipment_1
+                        version = 1
+                    }
+                    cost_factor = 0
+                }
+            }
+        }
+    }
 
     auto_mech = {
         # icon = generic_operation
@@ -566,6 +600,7 @@ Technologies = {
 
     auto_amtrac = {
         # icon = generic_operation
+        name = "Amtrac 1"
         allowed = {
         }
         fire_only_once = no
