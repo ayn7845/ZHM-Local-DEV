@@ -1146,7 +1146,14 @@ ZHM_host = {
 			fire_only_once = no
 			cost = 0
 
-			
+			visible = { 
+				ENG = { 
+					OR = { 
+						has_idea = uk_ac_idea_1
+						has_idea = uk_ac_idea_2
+					}
+				}
+			}
 
 			ai_will_do = { 
 				factor = 0
@@ -1171,7 +1178,14 @@ ZHM_host = {
 			fire_only_once = no
 			cost = 0
 
-			
+			visible = { 
+				ENG = { 
+					OR = { 
+						has_idea = uk_ac_idea_1
+						has_idea = uk_ac_idea_2
+					}
+				}
+			}
 
 			ai_will_do = { 
 				factor = 0
@@ -1247,13 +1261,20 @@ ZHM_host = {
 		}
 
 		ROM_barb_wall_fix = { 
-			name = "Fix Romanian Barb Wall"
+			name = "Fix Romanian Barb Wall BRICKS"
 			icon = GFX_decision_category_generic
 			fire_only_once = yes
 			cost = 0 
 
 			
 			days_remove = 1
+
+			visible = { 
+				AND = { 
+					ROM = { exists = yes }
+					HUN = { exists = yes }
+				}
+			}
 
 			available = { 
 				date > 1941.4.1
@@ -1262,7 +1283,9 @@ ZHM_host = {
 						has_war_with = SOV
 					}
 				}
-				always = no
+				HUN = { 
+					exists = yes
+				}
 			}
 			
 			complete_effect = { 
@@ -1275,14 +1298,94 @@ ZHM_host = {
 			}
 		}
 
-		HUN_barb_wall_fix = { 
-			name = "Fix Hungarian Barb Wall"
+		ROM_barb_wall_fix2 = { 
+			name = "Fix Romanian Barb Wall SMALL"
 			icon = GFX_decision_category_generic
 			fire_only_once = yes
 			cost = 0 
 
 			
 			days_remove = 1
+
+			visible = { 
+				AND = { 
+					ROM = { exists = yes }
+					HUN = { exists = yes }
+				}
+			}
+
+			available = { 
+				date > 1941.4.1
+				ROM = { 
+					NOT = { 
+						has_war_with = SOV
+					}
+				}
+				HUN = { 
+					exists = yes
+				}
+			}
+			
+			complete_effect = { 
+				news_event = { 
+					id = zhm.7
+				} 
+				ROM = { 
+					load_oob = "ZHM_ROM_barb_fix_small"
+				}
+			}
+		}
+
+		ROM_barb_wall_fix_no_hun = { 
+			name = "Fix Romanian Barb Wall NO HUNGARY"
+			icon = GFX_decision_category_generic
+			fire_only_once = yes
+			cost = 0 
+
+			
+			days_remove = 1
+
+			visible = { 
+				AND = { 
+					ROM = { exists = yes }
+					HUN = { exists = no }
+				}
+			}
+
+			available = { 
+				date > 1941.4.1
+				ROM = { 
+					NOT = { 
+						has_war_with = SOV
+					}
+				}
+			}
+			
+			complete_effect = { 
+				news_event = { 
+					id = zhm.7
+				} 
+				ROM = { 
+					load_oob = "ZHM_ROM_barb_fix_no_hun"
+				}
+			}
+		}
+
+		HUN_barb_wall_fix = { 
+			name = "Fix Hungarian Barb Wall BRICKS"
+			icon = GFX_decision_category_generic
+			fire_only_once = yes
+			cost = 0 
+
+			
+			days_remove = 1
+
+			visible = { 
+				AND = { 
+					ROM = { exists = yes }
+					HUN = { exists = yes }
+				}
+			}
 
 			available = { 
 				date > 1941.4.1
@@ -1294,7 +1397,6 @@ ZHM_host = {
 				ROM = { 
 					exists = yes
 				}
-				always = no # Outdated
 			}
 			
 			complete_effect = { 
@@ -1303,6 +1405,79 @@ ZHM_host = {
 				} 
 				HUN = { 
 					load_oob = "ZHM_HUN_barb_fix"
+				}
+			}
+		}
+
+		HUN_barb_wall_fix2 = { 
+			name = "Fix Hungarian Barb Wall SMALL"
+			icon = GFX_decision_category_generic
+			fire_only_once = yes
+			cost = 0 
+
+			
+			days_remove = 1
+
+			visible = { 
+				AND = { 
+					ROM = { exists = yes }
+					HUN = { exists = yes }
+				}
+			}
+
+			available = { 
+				date > 1941.4.1
+				HUN = { 
+					NOT = { 
+						has_war_with = SOV
+					}
+				}
+				ROM = { 
+					exists = yes
+				}
+			}
+			
+			complete_effect = { 
+				news_event = { 
+					id = zhm.8
+				} 
+				HUN = { 
+					load_oob = "ZHM_HUN_barb_fix_small"
+				}
+			}
+		}
+
+		HUN_barb_wall_fix3 = { 
+			name = "Fix Hungarian Barb Wall NO ROMANIA"
+			icon = GFX_decision_category_generic
+			fire_only_once = yes
+			cost = 0 
+
+			
+			days_remove = 1
+
+			visible = { 
+				AND = { 
+					ROM = { exists = no }
+					HUN = { exists = yes }
+				}
+			}
+
+			available = { 
+				date > 1941.4.1
+				HUN = { 
+					NOT = { 
+						has_war_with = SOV
+					}
+				}
+			}
+			
+			complete_effect = { 
+				news_event = { 
+					id = zhm.8
+				} 
+				HUN = { 
+					load_oob = "ZHM_HUN_barb_fix_no_rom"
 				}
 			}
 		}

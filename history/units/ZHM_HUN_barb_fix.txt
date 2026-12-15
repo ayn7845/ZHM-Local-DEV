@@ -3,7 +3,7 @@
 
 	division_names_group = HUN_ARM_01
 
-	regiments = {
+	regiments = { # 35.2W after doctrines
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
 		infantry = { x = 0 y = 2 }
@@ -20,7 +20,7 @@
 		infantry = { x = 2 y = 1 }
 		infantry = { x = 2 y = 2 }
 		infantry = { x = 2 y = 3 }
-		infantry = { x = 2 y = 4 }
+		#infantry = { x = 2 y = 4 }
 
 		infantry = { x = 3 y = 0 }
 		infantry = { x = 3 y = 1 }
@@ -90,14 +90,19 @@
 
 		add_fuel = 10000
 
-		if = { 
-			limit = { NOT = { has_idea = logistical_focus_spirit } }
-			add_ideas = logistical_focus_spirit
-		}
-
+		#if = { # Was for old GBP grand doctrine
+		#	limit = { NOT = { has_idea = logistical_focus_spirit } }
+		#	add_ideas = logistical_focus_spirit
+		#}
+		
 		if = { 
 			limit = { NOT = { has_doctrine = mass_assault } }
 			set_grand_doctrine = mass_assault
+		}
+
+		if = {
+			limit = { NOT = { has_idea = operational_reserve_spirit } }
+			add_ideas = operational_reserve_spirit
 		}
 
 		if = { 
@@ -265,6 +270,10 @@
 
 		if = { limit = { NOT = { has_tech = sp_advance_sabot_shells } }
 			set_technology = { sp_advance_sabot_shells = 1 }
+		}
+
+		if = { limit = { NOT = { has_tech = motorised_infantry } }
+			set_technology = { motorised_infantry = 1}
 		}
 
 		if = { limit = { NOT = { has_tech = radio } }
