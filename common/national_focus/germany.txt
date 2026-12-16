@@ -795,6 +795,7 @@ focus_tree = {
 		relative_position_id = GER_invest_in_vereinigte_stahlwerke
 		cost = 10
 		available = {
+			has_war = yes
 		}
 
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
