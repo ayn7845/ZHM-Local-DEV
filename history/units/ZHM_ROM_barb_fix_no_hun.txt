@@ -264,7 +264,7 @@
 				type = infantry_equipment_3
 				amount = 1
 				producer = ROM
-				variant_name = "ROM GUN2 FIX"
+				variant_name = "ROM GUN3 FIX"
 			}
 			add_equipment_to_stockpile = { 
 				type = support_equipment
@@ -288,7 +288,7 @@
 				type = infantry_equipment_3
 				amount = 35000
 				producer = ROM
-				variant_name = "ROM GUN2 FIX"
+				variant_name = "ROM GUN3 FIX"
 			}
 			add_equipment_to_stockpile = { 
 				type = support_equipment
@@ -312,7 +312,7 @@
 				type = infantry_equipment_3
 				amount = 45000
 				producer = ROM
-				variant_name = "ROM GUN2 FIX"
+				variant_name = "ROM GUN3 FIX"
 			}
 			add_equipment_to_stockpile = { 
 				type = support_equipment
@@ -336,7 +336,7 @@
 				type = infantry_equipment_3
 				amount = 55000
 				producer = ROM
-				variant_name = "ROM GUN2 FIX"
+				variant_name = "ROM GUN3 FIX"
 			}
 			add_equipment_to_stockpile = { 
 				type = support_equipment
