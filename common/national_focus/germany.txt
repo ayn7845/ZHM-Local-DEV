@@ -11460,177 +11460,104 @@ focus_tree = {
 		relative_position_id = GER_danzig_or_war
 		cost = 5
 		available = {
-			ROM = {
-				fascism > 0.35
+			any_allied_country = {
+				#fascism > 0.35
 				has_full_control_of_state = 46
-				NOT = { has_war_with = ROOT }
-				OR = {
-					is_in_faction = no
-					is_in_faction_with = ROOT
-				}
-				threat > 0.3
+				
 			}
-
+			threat > 0.3
 		}
 
 		search_filters = { FOCUS_FILTER_HISTORICAL FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
 
 		completion_reward = { 
 			
-
-			ROM = {
-				if = {
-					limit = {
-						has_dlc = "To The Bitter End"
-						has_completed_focus = ROM_romanian_axis_membership
-						is_in_faction_with = ROOT
-					}
-					country_event = {
-						id = BA_romania_german_four_year_plan.41
-						days = 2
-					}
-				}
-				else_if = { # ROM asked to join but is not in the faction, e.g. we declined in BA_romania_german_four_year_plan.100
-					limit = {
-						has_dlc = "To The Bitter End"
-						has_completed_focus = ROM_romanian_axis_membership
-					}
-					country_event = {
-						id = wuw_GER_diplomacy.111
-						days = 2
-					}
-				}
-				else_if = {
-					limit = {
-						has_dlc = "To The Bitter End"
-						AND = {
-							NOT = {
-								is_in_faction_with = ROOT
-							}
-						}
-					}
-					set_country_flag = ROM_four_year_plan_initiate_GER
-					country_event = {
-						id = BA_romania_german_four_year_plan.102
-						days = 2
-					}
-				}
-				else_if = {
-					limit = {
-						has_dlc = "To The Bitter End"
-					}
-					country_event = { 
-						id = wuw_GER_diplomacy.111 
-						days = 2 
-					}
-				}
-				else = {
-					country_event = { 
-						id = wuw_GER_diplomacy.111 
-						days = 2 
-					}
+			if = {
+    			limit = {
+    				GER = { is_faction_leader = yes }
+    			}
+    			GER = {
+    				add_to_faction = ROM
+    			}
+    		}
+			
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = {
+					type = synthetic_refinery
+					level = 2
+					instant_build = yes
 				}
 			}
-
-			custom_effect_tooltip = if_they_accept_tt
-			effect_tooltip = {
-				if = {
-					limit = {
-						has_dlc = "To The Bitter End"
-						ROM = {
-							has_completed_focus = ROM_romanian_axis_membership
-							is_in_faction_with = ROOT
-						}
-					}
-					ROM = {
-						give_resource_rights = {
-							receiver = GER
-							state = 46
-							resources = { oil }
-						}
-						add_tech_bonus = {
-							name = ROM_romanian_axis_membership
-							ahead_reduction = 1
-							uses = 2
-							category = synth_resources
-						}
-						add_offsite_building = {
-							type = industrial_complex
-							level = 2
-						}
-					}
+			random_owned_controlled_state = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = {
+					type = fuel_silo
+					level = 1
+					instant_build = yes
 				}
-				else_if = {
-					limit = {
-						has_dlc = "To The Bitter End"
-						AND = {
-							ROM = {
-								NOT = {
-									is_in_faction_with = ROOT
-									has_completed_focus = ROM_romanian_axis_membership
-								}
+			}
+			if = { 
+				limit = { 
+					ROM = { exists = yes }
+				}
+				ROM = { 
+					if = {
+						limit = {
+							has_completed_focus = ROM_strengthen_the_sentinels
+							GER = {
+								has_government = fascism
+								is_faction_leader = yes
 							}
 						}
-					}
-					ROM = {
-						give_resource_rights = {
-							receiver = GER
-							state = 46
-							resources = { oil }
+						add_country_leader_role = {
+							character = ROM_ion_antonescu
+							promote_leader = yes
+							country_leader = {
+								ideology = fascism_ideology
+								expire = "1965.1.1.1"
+								traits = { ROM_reformer_of_the_military ROM_incorruptible }
+							}
 						}
-						add_tech_bonus = {
-							name = ROM_romanian_axis_membership
-							ahead_reduction = 1
-							uses = 2
-							category = synth_resources
-						}
-						add_offsite_building = {
-							type = industrial_complex
-							level = 2
-						}
-					}
+						#hidden_effect = {
+							#Promotes Michael to country leader for monarchy
+							promote_character = {
+								character = ROM_king_michael
+								ideology = despotism
+							}				
+					#}
 					custom_effect_tooltip = generic_skip_one_line_tt
-					custom_effect_tooltip = ROM_counter_proposal_tip_tt
-				}
-				else_if = {
-					limit = {
-						has_dlc = "To The Bitter End"
-
-					}
-					ROM = {
-						add_ideas = GER_development_of_economic_relations_ns
-						custom_effect_tooltip = generic_skip_one_line_tt
-						add_opinion_modifier = {
-							target = ROOT
-							modifier = GER_trading_partners
+						set_politics = {
+							ruling_party = fascism
+							elections_allowed = no
+							long_name = ROM_national_legionary_state_long
+							name = ROM_national_legionary_state
 						}
-						add_opinion_modifier = {
-							target = ROOT
-							modifier = GER_align_romania
-						}	
-						custom_effect_tooltip = generic_skip_one_line_tt
-						add_ideas = GER_align_romania
+					custom_effect_tooltip = generic_skip_one_line_tt
 					}
-					custom_effect_tooltip = war_will_cancel_deal_tt
-				}
-				else = {
-					ROM = {
-						add_ideas = GER_development_of_economic_relations_ns
-						custom_effect_tooltip = generic_skip_one_line_tt
-						add_opinion_modifier = {
-							target = ROOT
-							modifier = GER_trading_partners
+					if = {
+						limit = {
+							has_idea = ROM_anti_extremist_measures
 						}
-						add_opinion_modifier = {
-							target = ROOT
-							modifier = GER_align_romania
-						}	
-						custom_effect_tooltip = generic_skip_one_line_tt
-						add_ideas = GER_align_romania
+						remove_ideas = ROM_anti_extremist_measures
 					}
-					custom_effect_tooltip = war_will_cancel_deal_tt
+					add_offsite_building = {
+						type = industrial_complex
+						level = 2
+					}
 				}
 			}
+			else_if = { 
+				every_other_country = {
+					limit = {
+						owns_state = 46
+						axis = yes
+					}
+					visible_when_empty = yes 
+					add_offsite_building = { type = industrial_complex level = 2 }
+				}
+			}
+			
 		}
 	}
 	
@@ -14218,7 +14145,7 @@ focus_tree = {
 		available_if_capitulated = no
 
 		available = {
-			date > 1941.6.21
+			date > 1941.4.1
 		}
 
 		historical_ai = {
