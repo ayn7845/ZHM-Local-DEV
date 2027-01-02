@@ -29,6 +29,7 @@ ZHM_host = {
 			}
             GER = { 
                 set_country_flag = spain_sim_mech_active
+				set_country_flag = ger_spanish_prod
                 activate_mission = spain_simulator_mech_ger1
             }
             
@@ -181,8 +182,9 @@ easy_LL = {
         allowed = { 
             original_tag = GER
         }
-        available = {
-			hidden_trigger = { always = no }
+        available = { # Will fail if
+			date > 1939.1.1
+			#hidden_trigger = { always = no }
 		}
 
         visible = {
@@ -190,7 +192,11 @@ easy_LL = {
         }
 
         cancel_trigger = { 
-            date > 1939.1.1
+            NOT = { 
+				GER = { 
+               		has_country_flag = spain_sim_mech_active
+            	}
+			}
         }
         activation = {
             date < 1939.1.1 
@@ -203,7 +209,7 @@ easy_LL = {
         days_mission_timeout = 1300
         is_good = yes
     
-        cancel_effect = {
+        complete_effect = {
             GER = { 
                 set_country_flag = spain_sim_eco_boost
                 }
