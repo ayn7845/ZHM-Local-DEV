@@ -372,12 +372,7 @@ faction_goal_coastal_security = {
 		}
 	}
 	completed = {
-		has_naval_control = 90
-		has_naval_control = 79
-		has_naval_control = 77
-		has_naval_control = 76
 		has_naval_control = 75
-		has_naval_control = 73
 	}
 	complete_effect = {
 		add_faction_initiative = 1
