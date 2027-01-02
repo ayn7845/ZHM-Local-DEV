@@ -11,7 +11,7 @@ game_check = {
         always = yes
     }
 
-    priority = 1000
+    priority = -10000
     
     scripted_gui = check_non_default_rules_ui
     
