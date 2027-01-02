@@ -15,10 +15,42 @@ ideas = {
 			}
 		}
 
+		zhm_no_spain_idea = { 
+			name = "No Spain"
+			removal_cost = -1
+			picture = SPR_nationalist_remnants
+
+			modifier = { 
+				max_command_power = 600
+				command_power_gain_mult = 2.0
+			}
+		}
+
+		zhm_ai_spain = { 
+			name = "AI Spain"
+			removal_cost = -1
+			picture = SPR_nationalist_remnants
+
+			cancel = { 
+				SPA = { 
+					is_ai = no
+				}
+			}
+			on_remove = { 
+				country_lock_all_division_template = no
+			}
+			modifier = { 
+				
+			}
+		}
+
 		zhm_temp_ws = {
 			name = "Temporary War Support"
 			removal_cost = -1
 			picture = MEX_politicised_army
+			cancel = { 
+				date > 1939.1.1
+			}
 			modifier = {
 				war_support_factor = 0.10
 			}

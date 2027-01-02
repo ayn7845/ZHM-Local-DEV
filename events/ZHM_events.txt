@@ -199,3 +199,94 @@ news_event = {
 		name = "Okay"
 	}
 }
+
+country_event = {
+	id = zhm.11
+	title = "Spanish Lend Lease"
+	desc = zhm.11.b
+    picture = GFX_report_event_generic_peaceful_annexation
+	fire_for_sender = yes
+	fire_only_once = yes
+	is_triggered_only = yes
+	
+	option = {
+		name = "Thanks"
+		hidden_effect = { 
+			
+			if = { 
+				limit = { has_game_rule = { rule = spanish_production option = ger_mech } }
+				GER = { set_country_flag = ger_spanish_prod }
+			}
+			else_if = { 
+				limit = { has_game_rule = { rule = spanish_production option = bul_mech } }
+				BUL = { set_country_flag = bul_spanish_prod }
+			}
+
+			activate_mission = spain_simulator_mech_ger1
+            set_country_flag = spain_sim_mech_active
+            set_country_flag = no_spain
+
+			if = {
+				limit = { BUL = { exists = yes NOT = { has_idea = zhm_no_spain_idea } } }
+				BUL = { 
+					add_ideas = zhm_no_spain_idea
+				}
+			}
+			if = { 
+				limit = { BUL = { exists = yes } }
+				BUL = {
+					BUL_ivan_markov = { 
+						if = { 
+							limit = { NOT = { has_trait = sov_inf_gen } }
+							add_trait = { trait = sov_inf_gen }
+						}
+					}
+					BUL_nikola_mihov = { 
+						if = { 
+							limit = { NOT = { has_trait = sov_inf_gen } }
+							add_trait = { trait = sov_inf_gen }
+						}
+					}
+					BUL_damian_velchev = { 
+						if = { 
+							limit = { NOT = { has_trait = sov_inf_gen } }
+							add_trait = { trait = sov_inf_gen }
+						}
+					}
+					BUL_georgi_popov = { 
+						if = { 
+							limit = { NOT = { has_trait = sov_inf_gen } }
+							add_trait = { trait = sov_inf_gen }
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+news_event = { 
+	id = zhm.12
+	title = "Host Started the Spanish Lend Lease Simulator"
+	desc = zhm.12.b
+    picture = GFX_report_event_generic_peaceful_annexation
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = "Okay"
+	}
+}
+
+news_event = { 
+	id = zhm.13
+	title = "Host Stopped the Spanish Lend Lease Simulator"
+	desc = zhm.13.b
+    picture = GFX_report_event_generic_peaceful_annexation
+	
+	is_triggered_only = yes
+	
+	option = {
+		name = "Okay"
+	}
+}

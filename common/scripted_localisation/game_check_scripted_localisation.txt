@@ -1135,7 +1135,7 @@ defined_text = {
                 option = ger_mech
             }
         }
-        localization_key = "German Lend Lease for Mech"
+        localization_key = "Goes to Germany"
     }
     text = {
         trigger = {
@@ -1144,16 +1144,7 @@ defined_text = {
                 option = bul_mech
             }
         }
-        localization_key = "German-Bulgarian Lend Lease for Mech"
-    }
-    text = {
-        trigger = {
-            has_game_rule = {
-                rule = spanish_production
-                option = mixer
-            }
-        }
-        localization_key = "Germany can choose either BUL or GER"
+        localization_key = "Goes to Bulgaria"
     }
     text = {
         trigger = {

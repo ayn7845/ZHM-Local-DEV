@@ -50,6 +50,7 @@
  game_check:0 "Game Rules"
  ZHM_host:0 "Host Decisions"
  easy_LL:0 "Easy Lend lease"
+ ZHM_spain_sim_pre_1939:0 "§REquipment will start flowing §Y1 Jan, 1939§W"
 
  zhm_scw_idea_desc:0 "Gets §Rremoved§W §YJan 1st, 1938§W \n Added to prevent §YSpain§W from continuing the focuses it would not normally be able to do"
 
@@ -65,6 +66,9 @@
   zhm.8.b:0 ""
   zhm.9.b:0 "Half of USA is annexed to you and Heavy Fighter Lend Lease Starts"
   zhm.10.b:0 "When it's Danzig or War, half of USA will be annexed to you and Fighter Lend Lease will begin"
+  zhm.11.b:0 "Simulated Spanish Lend Lease Starts"
+  zhm.12.b:0 ""
+  zhm.13.b:0 ""
 
  ## HMM'S ALTERNED VANILLA TOOLTIPS
 

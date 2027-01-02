@@ -1,0 +1,1207 @@
+
+ZHM_host = { 
+    start_spain_sim = { 
+        icon = GFX_decision_generic_army_support
+
+        name = "Start Spain Simulator"
+
+		visible = {
+			GER = {
+                NOT = { has_country_flag = spain_sim_mech_active }
+            }
+		}
+
+		cost = 0
+
+        days_remove = 1
+
+		fire_only_once = no
+
+		available = {
+            GER = {
+                NOT = { has_country_flag = spain_sim_mech_active }
+            }
+		}
+        
+        complete_effect = {
+            news_event = { 
+				id = zhm.12
+			}
+            GER = { 
+                set_country_flag = spain_sim_mech_active
+                activate_mission = spain_simulator_mech_ger1
+            }
+            
+            if = { 
+				limit = { 
+					NOT = {
+						GER = { 
+                            has_country_flag = spain_sim_eco_boost
+                        }
+					}
+                    date > 1939.1.1 # Another mission is pre this date so don't remove!
+				}
+				GER = { 
+                	add_offsite_building = { 
+                	type = industrial_complex
+					level = 10
+                	}   
+            	}
+				JAP = { 
+               	 	add_offsite_building = { 
+                	type = industrial_complex
+					level = 5
+                	}   
+            	}
+				ITA = { 
+                	add_offsite_building = { 
+                	type = industrial_complex
+					level = 5
+                	}   
+            	}
+                GER = { 
+                    set_country_flag = spain_sim_eco_boost
+                }
+                if = {
+				    limit = { BUL = { exists = yes NOT = { has_idea = zhm_no_spain_idea } } }
+				    BUL = { add_ideas = zhm_no_spain_idea }
+			    }
+                hidden_effect = { 
+                    if = { 
+				        limit = { BUL = { exists = yes } }
+				        BUL = {
+					        BUL_ivan_markov = { 
+						        if = { 
+							        limit = { NOT = { has_trait = sov_inf_gen } }
+							        add_trait = { trait = sov_inf_gen }
+						        }
+					        }
+					        BUL_nikola_mihov = { 
+						        if = { 
+							        limit = { NOT = { has_trait = sov_inf_gen } }
+							    add_trait = { trait = sov_inf_gen }
+						        }
+					        }
+					        BUL_damian_velchev = { 
+					        	if = { 
+					        		limit = { NOT = { has_trait = sov_inf_gen } }
+						        	add_trait = { trait = sov_inf_gen }
+				        		}
+				        	}
+				        	BUL_georgi_popov = { 
+				        		if = { 
+				        			limit = { NOT = { has_trait = sov_inf_gen } }
+				        			add_trait = { trait = sov_inf_gen }
+				        		}
+				        	}
+
+				        }
+			        }
+                }
+			}
+        }
+    }
+
+    stop_spain_sim = { # asshole
+        icon = GFX_decision_generic_army_support
+
+        name = "Stop Spain Simulator"
+
+		visible = {
+			GER = {
+                has_country_flag = spain_sim_mech_active
+            }
+		}
+
+		cost = 0
+
+        days_remove = 1
+
+		fire_only_once = no
+
+		available = {
+            GER = {
+                has_country_flag = spain_sim_mech_active
+            }
+		}
+        
+        complete_effect = {
+            news_event = { 
+				id = zhm.13
+			}
+            GER = { 
+                clr_country_flag = spain_sim_mech_active
+            }
+            if = { 
+				limit = {
+                    GER = { 
+                        has_country_flag = spain_sim_eco_boost
+                    }
+				}
+				GER = { 
+                	add_offsite_building = { 
+                	type = industrial_complex
+					level = -10
+                	}   
+            	}
+				JAP = { 
+               	 	add_offsite_building = { 
+                	type = industrial_complex
+					level = -5
+                	}   
+            	}
+				ITA = { 
+                	add_offsite_building = { 
+                	type = industrial_complex
+					level = -5
+                	}   
+            	}
+                GER = { 
+                    clr_country_flag = spain_sim_eco_boost
+                }
+                if = {
+				    limit = { BUL = { exists = yes has_idea = zhm_no_spain_idea } }
+				    BUL = { remove_ideas = zhm_no_spain_idea }
+			    }
+			}
+        }
+    }
+}
+
+
+
+easy_LL = {
+
+    
+    spain_sim_eco_booster = {
+        
+        icon = generic_army_support
+        name = "No Spain Economy Boost"
+
+        allowed = { 
+            original_tag = GER
+        }
+        available = {
+			hidden_trigger = { always = no }
+		}
+
+        visible = {
+            
+        }
+
+        cancel_trigger = { 
+            date > 1939.1.1
+        }
+        activation = {
+            date < 1939.1.1 
+            NOT = { GER = { has_country_flag = spain_sim_eco_boost } }
+            GER = { 
+                has_country_flag = spain_sim_mech_active
+            }
+		}
+
+        days_mission_timeout = 1300
+        is_good = yes
+    
+        cancel_effect = {
+            GER = { 
+                set_country_flag = spain_sim_eco_boost
+                }
+				GER = { 
+                	add_offsite_building = { 
+                	type = industrial_complex
+					level = 10
+                	}   
+            	}
+				JAP = { 
+               	 	add_offsite_building = { 
+                	type = industrial_complex
+					level = 5
+                	}   
+            	}
+				ITA = { 
+                	add_offsite_building = { 
+                	type = industrial_complex
+					level = 5
+                	}   
+            	}
+
+            SPR = {
+				give_resource_rights = { receiver = ITA state = 792 }
+				give_resource_rights = { receiver = ITA state = 791 }
+				give_resource_rights = { receiver = ITA state = 790 }
+				give_resource_rights = { receiver = ITA state = 788 }
+				give_resource_rights = { receiver = ITA state = 166 }
+				give_resource_rights = { receiver = ITA state = 174 }
+				give_resource_rights = { receiver = ITA state = 173 }
+				give_resource_rights = { receiver = ITA state = 170 }
+				give_resource_rights = { receiver = ITA state = 165 }
+				give_resource_rights = { receiver = ITA state = 41 }
+			}
+			
+        } 
+
+    }
+    spain_simulator_mech_ger1 = {
+
+		name = "Spanish Simulation 1"
+
+		icon = GFX_decision_generic_army_support
+			
+
+		allowed = {
+			original_tag = GER
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		visible = { 
+			has_country_flag = spain_sim_mech_active
+            SPR = { 
+                OR = { 
+                    is_ai = yes
+                    exists = no
+                }
+            }
+		}
+
+		is_good = yes
+		activation = { 
+			has_country_flag = spain_sim_mech_active
+			NOT = { has_active_mission = spain_simulator_mech_ger2 }
+		}
+		days_mission_timeout = 30
+
+		cancel_if_not_visible = yes
+
+		timeout_effect = {
+            
+            if = { # GER 6000
+                limit = { date > 1943.12.31 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
+                GER = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 6000 producer = GER variant_name = "Spanish Mech GER" }
+                }
+            }
+            else_if = {
+                limit = { date > 1943.12.31 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
+                BUL = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 6000 producer = BUL variant_name = "Spanish Mech BUL" }
+                }
+            }
+
+            else_if = { # GER 5800
+                limit = { date > 1942.12.31 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
+                GER = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5800 producer = GER variant_name = "Spanish Mech GER" }
+                }
+                ITA = { add_offsite_building = { type = arms_factory level = 1 } }
+            }
+            else_if = {
+                limit = { date > 1942.12.31 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
+                BUL = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5800 producer = BUL variant_name = "Spanish Mech BUL" }
+                }
+                ITA = { add_offsite_building = { type = arms_factory level = 1 } }
+            }
+
+            else_if = {  # GER 5500
+                limit = { date > 1941.12.31 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
+                GER = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5500 producer = GER variant_name = "Spanish Mech GER" }
+                }
+                ITA = { add_offsite_building = { type = arms_factory level = 1 } }
+                BUL = { add_manpower = 100000 }
+            }
+            else_if = {
+                limit = { date > 1941.12.31 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
+                BUL = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5500 producer = BUL variant_name = "Spanish Mech BUL" }
+                    add_manpower = 100000
+                }
+                ITA = { add_offsite_building = { type = arms_factory level = 1 } }
+            }
+
+            else_if = {  # GER 5000
+                limit = { date > 1940.12.31 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
+                GER = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5000 producer = GER variant_name = "Spanish Mech GER" }
+                }
+                ITA = { add_offsite_building = { type = arms_factory level = 1 } }
+                BUL = { add_manpower = 50000 }
+            }
+            else_if = {
+                limit = { date > 1940.12.31 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
+                BUL = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5000 producer = BUL variant_name = "Spanish Mech BUL" }
+                    add_manpower = 50000
+                }
+                ITA = { add_offsite_building = { type = arms_factory level = 1 } }
+            }
+            
+            else_if = { # GER 3700
+                limit = { date > 1940.5.31 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
+                GER = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 3700 producer = GER variant_name = "Spanish Mech GER" }
+                }
+                BUL = { add_manpower = 50000 }
+            }
+            else_if = {
+                limit = { date > 1940.5.31 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
+                BUL = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 3700 producer = BUL variant_name = "Spanish Mech BUL" }
+                    add_manpower = 50000
+                }
+            }
+
+            else_if = { # GER 2500
+                limit = { date > 1939.12.31 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
+                GER = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 2500 producer = GER variant_name = "Spanish Mech GER" }
+                }
+                BUL = { add_manpower = 50000 }
+            }
+            else_if = {
+                limit = { date > 1939.12.31 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
+                BUL = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 2500 producer = BUL variant_name = "Spanish Mech BUL" }
+                    add_manpower = 50000
+                }
+            }
+
+            else_if = {  # GER 1800
+                limit = { date > 1939.5.31 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
+               GER = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 1800 producer = GER variant_name = "Spanish Mech GER" }
+                }
+                BUL = { add_manpower = 50000 }
+            }
+            else_if = {
+                limit = { date > 1939.5.31 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
+                BUL = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 1800 producer = BUL variant_name = "Spanish Mech BUL" }
+                    add_manpower = 50000
+                }
+            }
+
+            else_if = { # GER 1200
+                limit = { date > 1939.1.1 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
+                GER = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 1200 producer = GER variant_name = "Spanish Mech GER" }
+                }
+            }
+            else_if = {
+                limit = { date > 1939.1.1 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
+                BUL = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 1200 producer = BUL variant_name = "Spanish Mech BUL" }
+                }
+            }
+            else_if = { 
+                limit = { 
+                    date > 1936.1.1 # Pre 1939
+                }
+                custom_effect_tooltip = ZHM_spain_sim_pre_1939
+            }
+			
+			activate_mission = spain_simulator_mech_ger2
+		}
+    }
+
+    spain_simulator_mech_ger2 = {
+
+		name = "Spanish Simulation 2"
+
+		icon = GFX_decision_generic_army_support
+			
+
+		allowed = {
+			original_tag = GER
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		visible = { 
+			has_country_flag = spain_sim_mech_active
+            SPR = { 
+                OR = { 
+                    is_ai = yes
+                    exists = no
+                }
+            }
+		}
+
+		is_good = yes
+		activation = { 
+			has_country_flag = spain_sim_mech_active
+			NOT = { has_active_mission = spain_simulator_mech_ger1 }
+		}
+		days_mission_timeout = 30
+
+		cancel_if_not_visible = yes
+
+		timeout_effect = {
+
+            if = { # GER 6000
+                limit = { date > 1943.12.31 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
+                GER = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 6000 producer = GER variant_name = "Spanish Mech GER" }
+                }
+            }
+            else_if = {
+                limit = { date > 1943.12.31 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
+                BUL = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 6000 producer = BUL variant_name = "Spanish Mech BUL" }
+                }
+            }
+
+            else_if = { # GER 5800
+                limit = { date > 1942.12.31 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
+                GER = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5800 producer = GER variant_name = "Spanish Mech GER" }
+                }
+                ITA = { add_offsite_building = { type = arms_factory level = 1 } }
+            }
+            else_if = {
+                limit = { date > 1942.12.31 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
+                BUL = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5800 producer = BUL variant_name = "Spanish Mech BUL" }
+                }
+                ITA = { add_offsite_building = { type = arms_factory level = 1 } }
+            }
+
+            else_if = {  # GER 5500
+                limit = { date > 1941.12.31 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
+                GER = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5500 producer = GER variant_name = "Spanish Mech GER" }
+                }
+                ITA = { add_offsite_building = { type = arms_factory level = 1 } }
+                BUL = { add_manpower = 100000 }
+            }
+            else_if = {
+                limit = { date > 1941.12.31 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
+                BUL = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5500 producer = BUL variant_name = "Spanish Mech BUL" }
+                    add_manpower = 100000
+                }
+                ITA = { add_offsite_building = { type = arms_factory level = 1 } }
+            }
+
+            else_if = {  # GER 5000
+                limit = { date > 1940.12.31 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
+                GER = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5000 producer = GER variant_name = "Spanish Mech GER" }
+                }
+                ITA = { add_offsite_building = { type = arms_factory level = 1 } }
+                BUL = { add_manpower = 50000 }
+            }
+            else_if = {
+                limit = { date > 1940.12.31 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
+                BUL = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5000 producer = BUL variant_name = "Spanish Mech BUL" }
+                    add_manpower = 50000
+                }
+                ITA = { add_offsite_building = { type = arms_factory level = 1 } }
+            }
+            
+            else_if = { # GER 3700
+                limit = { date > 1940.5.31 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
+                GER = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 3700 producer = GER variant_name = "Spanish Mech GER" }
+                }
+                BUL = { add_manpower = 50000 }
+            }
+            else_if = {
+                limit = { date > 1940.5.31 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
+                BUL = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 3700 producer = BUL variant_name = "Spanish Mech BUL" }
+                    add_manpower = 50000
+                }
+            }
+
+            else_if = { # GER 2500
+                limit = { date > 1939.12.31 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
+                GER = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 2500 producer = GER variant_name = "Spanish Mech GER" }
+                }
+                BUL = { add_manpower = 50000 }
+            }
+            else_if = {
+                limit = { date > 1939.12.31 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
+                BUL = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 2500 producer = BUL variant_name = "Spanish Mech BUL" }
+                    add_manpower = 50000
+                }
+            }
+
+            else_if = {  # GER 1800
+                limit = { date > 1939.5.31 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
+               GER = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 1800 producer = GER variant_name = "Spanish Mech GER" }
+                }
+                BUL = { add_manpower = 50000 }
+            }
+            else_if = {
+                limit = { date > 1939.5.31 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
+                BUL = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 1800 producer = BUL variant_name = "Spanish Mech BUL" }
+                    add_manpower = 50000
+                }
+            }
+
+            else_if = { # GER 1200
+                limit = { date > 1939.1.1 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
+                GER = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 1200 producer = GER variant_name = "Spanish Mech GER" }
+                }
+            }
+            else_if = {
+                limit = { date > 1939.1.1 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
+                BUL = { 
+                    if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 1200 producer = BUL variant_name = "Spanish Mech BUL" }
+                }
+            }
+			else_if = { 
+                limit = { 
+                    date > 1936.1.1 # Pre 1939
+                }
+                custom_effect_tooltip = ZHM_spain_sim_pre_1939
+            }
+
+			activate_mission = spain_simulator_mech_ger1
+		}
+    }
+
+    swap_spain_sim_bul = {
+
+		name = "Swap Spain Sim to Bulgaria"
+
+		icon = GFX_decision_generic_army_support
+
+		visible = {	
+			original_tag = GER
+			has_country_flag = spain_sim_mech_active
+            NOT = { 
+                BUL = { has_country_flag = bul_spanish_prod }
+            }
+		}
+
+		cost = 0
+
+		fire_only_once = no
+        days_remove = 1
+		available = {
+			BUL = { 
+                exists = yes
+                is_ai = no
+            }
+            GER = { has_country_flag = ger_spanish_prod }
+		}
+
+		complete_effect = {
+			if = { 
+                limit = { GER = { has_country_flag = ger_spanish_prod } }
+                GER = { clr_country_flag = ger_spanish_prod }
+                BUL = { set_country_flag = bul_spanish_prod }
+            }
+		}
+	}
+
+    swap_spain_sim_ger = {
+
+		name = "Swap Spain Sim to Germany"
+
+		icon = GFX_decision_generic_army_support
+
+		visible = {	
+			original_tag = GER
+			has_country_flag = spain_sim_mech_active
+            NOT = { 
+                GER = { has_country_flag = ger_spanish_prod }
+            }
+		}
+
+		cost = 0
+
+		fire_only_once = no
+
+        days_remove = 1
+
+		available = {
+			BUL = { 
+                OR = {
+                    exists = no 
+                    has_country_flag = bul_spanish_prod
+                }
+            }
+		}
+
+		complete_effect = {
+            if = { 
+                limit = { BUL = { has_country_flag = bul_spanish_prod } }
+                BUL = { clr_country_flag = bul_spanish_prod }
+                GER = { set_country_flag = ger_spanish_prod }
+            }
+		}
+	}
+
+	start_LL_eng = {
+
+		name = "Start Lend lease to United Kingdom"
+
+		icon = GFX_decision_generic_air
+
+		visible = {	
+			original_tag = USA
+			NOT = { has_country_flag = sending_ll_to_eng }
+			has_game_rule = { 
+				rule = allies_ac_rule
+				option = uk_ac
+			}
+		}
+
+		cost = 0
+
+		fire_only_once = no
+
+		target_trigger = { FROM = { original_tag = ENG } }
+
+		available = {
+			date > 1940.5.1 # Danzig or War
+			
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = easy_LL_activation
+			set_country_flag = sending_ll_to_eng
+		}
+	}
+
+    active_LL_eng_1 = {
+
+		name = "Sending Air to United Kingdom 1"
+
+		icon = GFX_decision_generic_air
+			
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		visible = { 
+			has_country_flag = sending_ll_to_eng
+		}
+
+		is_good = yes
+		activation = { 
+			has_country_flag = sending_ll_to_eng 
+			NOT = { has_active_mission = active_LL_eng_2 }
+		}
+		days_mission_timeout = 30
+
+		cancel_if_not_visible = yes
+
+		timeout_effect = {
+            if = { limit = { tag = USA }
+				send_equipment = { equipment = small_plane_airframe amount = 100000 target = ENG }
+				send_equipment = { equipment = small_plane_cas_airframe amount = 100000 target = ENG }
+				send_equipment = { equipment = medium_plane_airframe amount = 100000 target = ENG }
+				send_equipment = { equipment = medium_plane_fighter_airframe amount = 100000 target = ENG }	
+				send_equipment = { equipment = large_plane_airframe amount = 100000 target = ENG }	
+			}
+			activate_mission = active_LL_eng_2
+		}			
+    }
+
+	active_LL_eng_2 = {
+
+		name = "Sending Air to United Kingdom 2"
+
+		icon = GFX_decision_generic_air
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+		
+		visible = { 
+			has_country_flag = sending_ll_to_eng
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = yes
+		activation = { always = no }
+		days_mission_timeout = 30
+		
+		timeout_effect = {
+            if = { limit = { tag = USA }
+				send_equipment = { equipment = small_plane_airframe amount = 100000 target = ENG }
+				send_equipment = { equipment = small_plane_cas_airframe amount = 100000 target = ENG }
+				send_equipment = { equipment = medium_plane_airframe amount = 100000 target = ENG }
+				send_equipment = { equipment = medium_plane_fighter_airframe amount = 100000 target = ENG }	
+				send_equipment = { equipment = large_plane_airframe amount = 100000 target = ENG }	
+			}
+			activate_mission = active_LL_eng_1
+		}			
+    }
+
+	close_LL_eng = {
+
+		name = "Close Air Lend Lease to United Kingdom"
+
+		icon = GFX_decision_generic_air
+
+		visible = {	
+			original_tag = USA
+			has_country_flag = sending_ll_to_eng
+		}
+		available = {
+			
+		}
+		complete_effect = {
+			clr_country_flag = sending_ll_to_eng
+		}
+	}
+
+
+
+##################################################################################################################
+##################################################################################################################
+##################################################################################################################
+
+
+	start_LL_CAN = {
+
+		name = "Start Lend lease to Canada"
+
+		icon = GFX_decision_generic_air
+
+		visible = {	
+			original_tag = USA
+			NOT = { has_country_flag = sending_ll_to_CAN }
+			has_game_rule = { 
+				rule = allies_ac_rule
+				option = canada_ac
+			}
+		}
+
+		cost = 0
+
+		fire_only_once = no
+
+		target_trigger = { FROM = { original_tag = CAN } }
+
+		available = {
+			date > 1940.5.1 # Danzig or War
+			
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = easy_LL_activation
+			set_country_flag = sending_ll_to_CAN
+		}
+	}
+
+    active_LL_CAN_1 = {
+
+		name = "Sending Air to Canada 1"
+
+		icon = GFX_decision_generic_air
+			
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		visible = { 
+			has_country_flag = sending_ll_to_CAN
+		}
+
+		is_good = yes
+		activation = { 
+			has_country_flag = sending_ll_to_CAN 
+			NOT = { has_active_mission = active_LL_CAN_2 }
+		}
+		days_mission_timeout = 30
+
+		cancel_if_not_visible = yes
+
+		timeout_effect = {
+            if = { limit = { tag = USA }
+				send_equipment = { equipment = small_plane_airframe amount = 100000 target = CAN }
+				send_equipment = { equipment = small_plane_cas_airframe amount = 100000 target = CAN }
+				send_equipment = { equipment = medium_plane_airframe amount = 100000 target = CAN }
+				send_equipment = { equipment = medium_plane_fighter_airframe amount = 100000 target = CAN }	
+				send_equipment = { equipment = large_plane_airframe amount = 100000 target = CAN }	
+			}
+			activate_mission = active_LL_CAN_2
+		}			
+    }
+
+	active_LL_CAN_2 = {
+
+		name = "Sending Air to Canada 2"
+
+		icon = GFX_decision_generic_air
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+		
+		visible = { 
+			has_country_flag = sending_ll_to_CAN
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = yes
+		activation = { always = no }
+		days_mission_timeout = 30
+		
+		timeout_effect = {
+            if = { limit = { tag = USA }
+				send_equipment = { equipment = small_plane_airframe amount = 100000 target = CAN }
+				send_equipment = { equipment = small_plane_cas_airframe amount = 100000 target = CAN }
+				send_equipment = { equipment = medium_plane_airframe amount = 100000 target = CAN }
+				send_equipment = { equipment = medium_plane_fighter_airframe amount = 100000 target = CAN }	
+				send_equipment = { equipment = large_plane_airframe amount = 100000 target = CAN }	
+			}
+			activate_mission = active_LL_CAN_1
+		}			
+    }
+
+	close_LL_CAN = {
+
+		name = "Close Air Lend Lease to Canada"
+
+		icon = GFX_decision_generic_air
+
+		visible = {	
+			original_tag = USA
+			has_country_flag = sending_ll_to_CAN
+		}
+		available = {
+			
+		}
+		complete_effect = {
+			clr_country_flag = sending_ll_to_CAN
+		}
+	}
+
+
+##################################################################################################################
+##################################################################################################################
+##################################################################################################################
+
+
+	start_LL_BRA = {
+
+		name = "Start Lend lease to Brazil"
+
+		icon = GFX_decision_generic_air
+
+		visible = {	
+			original_tag = USA
+			NOT = { has_country_flag = sending_ll_to_BRA }
+			has_game_rule = { 
+				rule = allies_ac_rule
+				option = brazil_ac
+			}
+		}
+
+		cost = 0
+
+		fire_only_once = no
+
+		target_trigger = { FROM = { original_tag = BRA } }
+
+		available = {
+			date > 1940.5.1 # Danzig or War
+			
+		}
+
+		complete_effect = {
+			custom_effect_tooltip = easy_LL_activation
+			set_country_flag = sending_ll_to_BRA
+		}
+	}
+
+    active_LL_BRA_1 = {
+
+		name = "Sending Air to Brazil 1"
+
+		icon = GFX_decision_generic_air
+			
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		visible = { 
+			has_country_flag = sending_ll_to_BRA
+		}
+
+		is_good = yes
+		activation = { 
+			has_country_flag = sending_ll_to_BRA 
+			NOT = { has_active_mission = active_LL_BRA_2 }
+		}
+		days_mission_timeout = 30
+
+		cancel_if_not_visible = yes
+
+		timeout_effect = {
+            if = { limit = { tag = USA }
+				send_equipment = { equipment = small_plane_airframe amount = 100000 target = BRA }
+				send_equipment = { equipment = small_plane_cas_airframe amount = 100000 target = BRA }
+				send_equipment = { equipment = medium_plane_airframe amount = 100000 target = BRA }
+				send_equipment = { equipment = medium_plane_fighter_airframe amount = 100000 target = BRA }	
+				send_equipment = { equipment = large_plane_airframe amount = 100000 target = BRA }	
+			}
+			activate_mission = active_LL_BRA_2
+		}			
+    }
+
+	active_LL_BRA_2 = {
+
+		name = "Sending Air to Brazil 2"
+
+		icon = GFX_decision_generic_air
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+		
+		visible = { 
+			has_country_flag = sending_ll_to_BRA
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = yes
+		activation = { always = no }
+		days_mission_timeout = 30
+		
+		timeout_effect = {
+            if = { limit = { tag = USA }
+				send_equipment = { equipment = small_plane_airframe amount = 100000 target = BRA }
+				send_equipment = { equipment = small_plane_cas_airframe amount = 100000 target = BRA }
+				send_equipment = { equipment = medium_plane_airframe amount = 100000 target = BRA }
+				send_equipment = { equipment = medium_plane_fighter_airframe amount = 100000 target = BRA }	
+				send_equipment = { equipment = large_plane_airframe amount = 100000 target = BRA }	
+			}
+			activate_mission = active_LL_BRA_1
+		}			
+    }
+
+	close_LL_BRA = {
+
+		name = "Close Air Lend Lease to Brazil"
+
+		icon = GFX_decision_generic_air
+
+		visible = {	
+			original_tag = USA
+			has_country_flag = sending_ll_to_BRA
+		}
+		available = {
+			
+		}
+		complete_effect = {
+			clr_country_flag = sending_ll_to_BRA
+		}
+	}
+
+
+
+
+
+	no_asia_uk_LL = {
+
+		name = "Fighter LL ENG"
+
+		icon = GFX_decision_generic_air
+			
+
+		allowed = {
+			original_tag = ENG
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+
+		visible = { 
+			has_country_flag = no_asia_fighter_LL
+		}
+
+		is_good = yes
+		activation = { 
+			has_country_flag = no_asia_fighter_LL 
+			NOT = { has_active_mission = no_asia_uk_LL_2 }
+		}
+		days_mission_timeout = 30
+
+		cancel_if_not_visible = yes
+
+		timeout_effect = {
+            if = { 
+				limit = { date < 1940.1.1 }
+					add_equipment_to_stockpile = {
+					type = small_plane_airframe_2
+					amount = 250
+					producer = ENG
+					variant_name = "F2 JET NO ASIA"
+				}	
+			}
+			else_if = { 
+				limit = { 
+					date > 1940.1.1
+					date < 1940.6.1
+				}
+				add_equipment_to_stockpile = {
+					type = small_plane_airframe_2
+					amount = 500
+					producer = ENG
+					variant_name = "F2 JET NO ASIA"
+				}	
+			}
+			else_if = { 
+				limit = { 
+					date > 1940.6.1
+					#date > 1940.8.1
+				}
+				add_equipment_to_stockpile = {
+					type = small_plane_airframe_2
+					amount = 750
+					producer = ENG
+					variant_name = "F2 JET NO ASIA"
+				}	
+			}
+			
+			activate_mission = no_asia_uk_LL_2
+		}			
+    }
+
+	no_asia_uk_LL_2 = {
+
+		name = "Fighter LL ENG"
+
+		icon = GFX_decision_generic_air
+
+		allowed = {
+			original_tag = USA
+		}
+
+		available = {
+			hidden_trigger = { always = no }
+		}
+		
+		visible = { 
+			has_country_flag = no_asia_fighter_LL
+		}
+
+		cancel_if_not_visible = yes
+
+		is_good = yes
+		activation = { always = no }
+		days_mission_timeout = 30
+		
+		timeout_effect = {
+           if = { 
+				limit = { date < 1940.1.1 }
+					add_equipment_to_stockpile = {
+					type = small_plane_airframe_2
+					amount = 250
+					producer = ENG
+					variant_name = "F2 JET NO ASIA"
+				}	
+			}
+			else_if = { 
+				limit = { 
+					date > 1940.1.1
+					date < 1940.6.1
+				}
+				add_equipment_to_stockpile = {
+					type = small_plane_airframe_2
+					amount = 500
+					producer = ENG
+					variant_name = "F2 JET NO ASIA"
+				}	
+			}
+			else_if = { 
+				limit = { 
+					date > 1940.6.1
+					#date > 1940.8.1
+				}
+				add_equipment_to_stockpile = {
+					type = small_plane_airframe_2
+					amount = 750
+					producer = ENG
+					variant_name = "F2 JET NO ASIA"
+				}	
+			}
+			activate_mission = no_asia_uk_LL
+		}			
+    }
+
+
+}

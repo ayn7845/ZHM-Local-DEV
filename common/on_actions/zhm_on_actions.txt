@@ -25,6 +25,28 @@ on_actions = {
 				}
 			}
 
+			if = { 
+				limit = {
+					OR = { 
+						has_game_rule = { 
+							rule = spanish_production
+							option = ger_mech
+						}
+						has_game_rule = { 
+							rule = spanish_production
+							option = bul_mech
+						}
+					}
+				}
+				GER = { 
+					country_event = { 
+						id = zhm.11
+						days = 0
+					}
+				}
+				set_global_flag = spain_sim_active
+			}
+
   			  ######      ######    ##      ##  ##########        ########    ##      ##  ##          ##########    ########  
   			  ######      ######    ##      ##  ##########        ########    ##      ##  ##          ##########    ########  
 			##          ##      ##  ####  ####  ##                ##      ##  ##      ##  ##          ##          ##          
@@ -34,7 +56,8 @@ on_actions = {
 			##      ##  ##      ##  ##      ##  ##                ##    ##    ##      ##  ##          ##                  ##  
 			##      ##  ##      ##  ##      ##  ##                ##    ##    ##      ##  ##          ##                  ##  
   			  ######    ##      ##  ##      ##  ##########        ##      ##    ######    ##########  ##########  ########    
-  			  ######    ##      ##  ##      ##  ##########        ##      ##    ######    ##########  ##########  ########   
+  			  ######    ##      ##  ##      ##  ##########        ##      ##    ######    ##########  ##########  ######## 
+
 			if = { 
 				limit = {
 					AND = { 
@@ -717,27 +740,27 @@ on_actions = {
 		#		set_state_category = wasteland
 		#	}
 			180 = { 
-				add_manpower = -1904599
+				#add_manpower = -1904599 # On action bug sometimes so removed
 				#set_state_category = wasteland
 				add_core_of = WST
 			}
 			181 = { 
-				add_manpower = -964699
+				#add_manpower = -964699
 				#set_state_category = wasteland
 				add_core_of = WST
 			}
 			112 = { 
-				add_manpower = -1995799
+				#add_manpower = -1995799
 				#set_state_category = wasteland
 				add_core_of = WST
 			}
 			795 = { 
-				add_manpower = -729711
+				#add_manpower = -729711
 				#set_state_category = wasteland
 				add_core_of = WST
 			}
 			179 = { 
-				add_manpower = -777894
+				#add_manpower = -777894
 				#set_state_category = wasteland
 				add_core_of = WST
 			}
