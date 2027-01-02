@@ -320,7 +320,7 @@ easy_LL = {
                 limit = { date > 1941.12.31 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
                 GER = { 
                     if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
-                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5500 producer = GER variant_name = "Spanish Mech GER" }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5200 producer = GER variant_name = "Spanish Mech GER" }
                 }
                 ITA = { add_offsite_building = { type = arms_factory level = 1 } }
                 BUL = { add_manpower = 100000 }
@@ -329,7 +329,7 @@ easy_LL = {
                 limit = { date > 1941.12.31 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
                 BUL = { 
                     if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
-                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5500 producer = BUL variant_name = "Spanish Mech BUL" }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5200 producer = BUL variant_name = "Spanish Mech BUL" }
                     add_manpower = 100000
                 }
                 ITA = { add_offsite_building = { type = arms_factory level = 1 } }
@@ -339,7 +339,7 @@ easy_LL = {
                 limit = { date > 1940.12.31 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
                 GER = { 
                     if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
-                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5000 producer = GER variant_name = "Spanish Mech GER" }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 4500 producer = GER variant_name = "Spanish Mech GER" }
                 }
                 ITA = { add_offsite_building = { type = arms_factory level = 1 } }
                 BUL = { add_manpower = 50000 }
@@ -348,7 +348,7 @@ easy_LL = {
                 limit = { date > 1940.12.31 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
                 BUL = { 
                     if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
-                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5000 producer = BUL variant_name = "Spanish Mech BUL" }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 4500 producer = BUL variant_name = "Spanish Mech BUL" }
                     add_manpower = 50000
                 }
                 ITA = { add_offsite_building = { type = arms_factory level = 1 } }
@@ -358,7 +358,7 @@ easy_LL = {
                 limit = { date > 1940.5.31 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
                 GER = { 
                     if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
-                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 3700 producer = GER variant_name = "Spanish Mech GER" }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 3600 producer = GER variant_name = "Spanish Mech GER" }
                 }
                 BUL = { add_manpower = 50000 }
             }
@@ -366,7 +366,7 @@ easy_LL = {
                 limit = { date > 1940.5.31 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
                 BUL = { 
                     if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
-                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 3700 producer = BUL variant_name = "Spanish Mech BUL" }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 3600 producer = BUL variant_name = "Spanish Mech BUL" }
                     add_manpower = 50000
                 }
             }
@@ -502,7 +502,7 @@ easy_LL = {
                 limit = { date > 1941.12.31 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
                 GER = { 
                     if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
-                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5500 producer = GER variant_name = "Spanish Mech GER" }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5200 producer = GER variant_name = "Spanish Mech GER" }
                 }
                 ITA = { add_offsite_building = { type = arms_factory level = 1 } }
                 BUL = { add_manpower = 100000 }
@@ -511,7 +511,7 @@ easy_LL = {
                 limit = { date > 1941.12.31 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
                 BUL = { 
                     if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
-                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5500 producer = BUL variant_name = "Spanish Mech BUL" }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5200 producer = BUL variant_name = "Spanish Mech BUL" }
                     add_manpower = 100000
                 }
                 ITA = { add_offsite_building = { type = arms_factory level = 1 } }
@@ -521,7 +521,7 @@ easy_LL = {
                 limit = { date > 1940.12.31 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
                 GER = { 
                     if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
-                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5000 producer = GER variant_name = "Spanish Mech GER" }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 4500 producer = GER variant_name = "Spanish Mech GER" }
                 }
                 ITA = { add_offsite_building = { type = arms_factory level = 1 } }
                 BUL = { add_manpower = 50000 }
@@ -530,7 +530,7 @@ easy_LL = {
                 limit = { date > 1940.12.31 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
                 BUL = { 
                     if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
-                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 5000 producer = BUL variant_name = "Spanish Mech BUL" }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 4500 producer = BUL variant_name = "Spanish Mech BUL" }
                     add_manpower = 50000
                 }
                 ITA = { add_offsite_building = { type = arms_factory level = 1 } }
@@ -540,7 +540,7 @@ easy_LL = {
                 limit = { date > 1940.5.31 OR = { GER = { has_country_flag = ger_spanish_prod }  BUL = { OR = { is_ai = yes exists = no } } } }
                 GER = { 
                     if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech GER" type = mechanized_equipment_1 parent_version = 0 } }
-                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 3700 producer = GER variant_name = "Spanish Mech GER" }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 3600 producer = GER variant_name = "Spanish Mech GER" }
                 }
                 BUL = { add_manpower = 50000 }
             }
@@ -548,7 +548,7 @@ easy_LL = {
                 limit = { date > 1940.5.31 AND = { BUL = { has_country_flag = bul_spanish_prod exists = yes } } } 
                 BUL = { 
                     if = { limit = { NOT = { has_tech = mechanised_infantry } } set_technology = { mechanised_infantry = 1 } create_equipment_variant = { name = "Spanish Mech BUL" type = mechanized_equipment_1 parent_version = 0 } }
-                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 3700 producer = BUL variant_name = "Spanish Mech BUL" }
+                    add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 3600 producer = BUL variant_name = "Spanish Mech BUL" }
                     add_manpower = 50000
                 }
             }
