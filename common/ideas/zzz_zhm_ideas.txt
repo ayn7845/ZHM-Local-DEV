@@ -23,6 +23,7 @@ ideas = {
 			modifier = { 
 				max_command_power = 600
 				command_power_gain_mult = 2.0
+				training_time_army_factor = -0.10
 			}
 		}
 
