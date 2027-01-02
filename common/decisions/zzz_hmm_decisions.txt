@@ -483,7 +483,8 @@ political_actions = {
 		fire_only_once = yes
 		cost = 0
 		visible = {
-			tag = SOV
+            always = no
+			#tag = SOV
 		}
 		available = {
 			has_global_flag = spanish_civil_war
